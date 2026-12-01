@@ -27,15 +27,15 @@ simulation are outside the planned scope.
 
 ## Overall status
 
-Initial setup, Frame and Explore are complete. No application implementation, runtime
-verification or deployment has begun. The public parent coordinates the
+Initial setup, Frame, Explore and Design are complete. No application
+implementation, runtime verification or deployment has begun. The public parent coordinates the
 independent public UI/API repositories and is excluded from submission.
 
 ## Lifecycle tracker
 
 - [x] Frame — [completed framing](docs/stages/stage-1-framing.md).
 - [x] Explore — [completed findings and decisions](docs/stages/stage-2-explore.md).
-- [ ] Design — not started.
+- [x] Design — [completed decisions and consistency review](docs/stages/stage-3-design.md).
 - [ ] Plan — not started.
 - [ ] Execute — not started.
 - [ ] Verify and deliver — not started.
@@ -43,22 +43,23 @@ independent public UI/API repositories and is excluded from submission.
 
 ## Current status and active setup
 
-**Current task:** Explore is complete. Opaque tokens are confirmed; core
-features take priority and the server-active indicator is deferred until near
-the end. The handoff is ready for Design, which has not begun.
+**Current task:** Design documentation corrections and consistency review are complete.
+Core features take priority; the server-active indicator stays near the end.
+Plan has not begun.
 
 **Blockers:** none for Design. Render account eligibility, free
 capacity and database expiry remain unverified before authorized provisioning;
 [remaining risks](docs/stages/stage-2-explore.md#review-decisions-and-remaining-risks)
 are explicit.
 
-**Next action:** Design the core workflows using the agreed opaque tokens;
-keep indicator integration near the end. No implementation, installation,
-provisioning, deployment, staging,
-commits, pushes or submission are authorized.
+**Next action:** review these documentation corrections, then request Plan.
+No implementation, installation, provisioning,
+deployment, staging, commits, pushes or submission are authorized.
 
-**Review state:** existing staged PROJECT.md/Explore edits and application
-state remain preserved; close-out edits are unstaged.
+**Review state:** staged PROJECT.md, Design stage, UI DESIGN.md and API README
+versions are preserved. Corrections to those files and the Explore note are
+unstaged. Documentation checks passed; [review evidence](docs/stages/stage-3-design.md#validation-and-observed-effort)
+records scope and gaps. No runtime verification occurred.
 
 ## Documents
 
@@ -71,4 +72,6 @@ state remain preserved; close-out edits are unstaged.
   and the understanding explanation.
 - [Stage 2 Explore](docs/stages/stage-2-explore.md) — official-source findings,
   recommendations, trade-offs and remaining feasibility risks.
+- [Stage 3 Design](docs/stages/stage-3-design.md) — development reasoning,
+  canonical application-document links and review evidence.
 - [README.md](README.md) — repository links and checkout instructions.

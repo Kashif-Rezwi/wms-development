@@ -118,6 +118,12 @@ Vite is a reasonable small-SPA option, with two compatibility traps:
 
 ## Authentication and access revocation
 
+**Browser-storage recommendation superseded by Design:** the memory-only/no
+browser persistence advice below is historical. Design now uses
+`sessionStorage` with reload validation; see the
+[Design decision](stage-3-design.md#consequential-choices-and-trade-offs).
+The original reasoning is retained here.
+
 **Confirmed choice:** DRF's opaque database-backed header tokens over HTTPS, with CORS
 restricted to the actual UI origin. Separate `onrender.com` subdomains are
 separate sites under the Public Suffix List; browser restrictions make
