@@ -162,6 +162,11 @@ They do not require a separate document or an approval at every stage.
 
 ## Development expectations
 
+- Whenever implementing or modifying UI, use `frontend-ui-engineering` for
+  implementation and `web-design-guidelines` for a focused review of the
+  affected UI. Apply both within the agreed stack, architecture and scope;
+  skill examples do not justify extra dependencies or tooling. Keep this
+  agent guidance in the parent; application repositories remain self-contained.
 - Preserve existing work and applied migrations. Never reset an unspecified
   database or weaken assertions to obtain a passing result.
 - Use develop for unfinished work. Publish child revisions before updating
