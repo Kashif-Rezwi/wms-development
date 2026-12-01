@@ -139,6 +139,9 @@ repository was not changed in this task.
 
 ## Slice 2: hosting preflight and deployment proposal
 
+**Historical reviewed preflight:** the findings below describe Slice 2's
+foundation-only candidate; later authentication work does not verify hosting.
+
 This is a read-only preflight/proposal, not a passed account-eligibility or
 hosted-persistence gate. Slice 1 is reviewed. No application/configuration
 changes, installs, resource creation, deployment or authentication work were
@@ -317,3 +320,129 @@ before the deadline, so the future forecast already exceeded that window by
 and earlier unmeasured work; do not reset the total 8–12-hour budget or assume
 an extension. Review the proposal/account gaps before any further authorization.
 Slice 3 authentication has not begun.
+
+## Slice 3: backend authentication and current permissions
+
+Only Slice 3 was authorized. Implemented login, `/api/auth/me/` and logout,
+the expiring opaque-token authenticator, reusable role permission classes,
+the JSON error handler and process-local login throttle. Existing token
+tables suffice: no model, migration, seed, probe or dependency change was
+needed. The API README distinguishes implemented authentication from the
+unimplemented business endpoints and unchanged frontend restoration contract.
+
+The installed DRF authentication, exception and throttling source and
+[official authentication guidance](https://www.django-rest-framework.org/api-guide/authentication/),
+[throttle limitations](https://www.django-rest-framework.org/api-guide/throttling/)
+were reviewed. Login verifies the password outside the transaction without
+a hash-upgrade setter; its first transactional data statement locks Profile
+with a no-op write. It reloads account/hash/role before updating last-login
+and replacing the sole token atomically. Database errors leave the transaction
+before becoming retryable JSON errors; failed replacement preserves the old
+token and last-login. Reset/admin handlers and their race checks remain Slice 8.
+
+### Authentication versus authorization
+
+**Authentication** identifies the account presenting a valid, unexpired token.
+Every protected request loads its current activation and Profile from the
+database. **Authorization** then decides whether that role can perform an
+action; staff/superuser flags do not bypass the application roles. The reusable
+classes are tested with test-only capability views, not later business APIs.
+Future mutation handlers still need the agreed in-transaction access recheck.
+
+`/me/` returns the current identity and permissions. It neither replaces the
+token nor changes its creation time, so repeated reads or a later browser
+reload cannot extend the eight-hour deadline. An expired/revoked token returns
+`401`; a database outage returns retryable `503` rather than falsely revoking
+the session. Logout deletes only the presented key, even when expired; a
+delayed logout with an older key cannot delete a newer login's token.
+
+Frontend sessionStorage persistence, restoration before protected content,
+logout/401 cleanup and retryable temporary-failure states remain requirements
+for Slice 4. No browser storage or UI work is implemented in this slice.
+
+### Slice 3 verification and limitations
+
+From the API root, using its existing Python 3.13 environment and explicitly
+isolated SQLite storage:
+
+```sh
+DJANGO_SECRET_KEY=isolated-auth-tests SQLITE_PATH=:memory: .venv/bin/python manage.py test warehouse --noinput
+DJANGO_SECRET_KEY=isolated-auth-check SQLITE_PATH=:memory: .venv/bin/python manage.py check
+DJANGO_SECRET_KEY=isolated-auth-check SQLITE_PATH=:memory: .venv/bin/python manage.py makemigrations --check --dry-run
+```
+
+**51 tests passed:** 23 prior foundation checks plus 28 authentication,
+permission and error checks. These cover invalid/missing/unknown/inactive
+credentials, strict JSON fields, preserved password whitespace, exact controlled
+expiry and reads without renewal, token replacement, delayed old logout,
+idempotent presented-key logout, current roles/activation/missing profiles,
+capability denials, no staff/superuser bypass, unchanged-password seed/hash/token
+preservation, transactional replacement rollback, retryable database errors
+and 60 attempts/minute/IP with Retry-After and window recovery.
+
+One initial test failure came from replacing the token model itself while
+injecting a database error, which also replaced its exception class. The
+fixture was corrected to fault the database query directly; the complete
+suite then passed. Assertions were retained. Django system checks and migration
+drift checks passed, with no new migrations needed.
+
+A separate HTTP rehearsal migrated/seeded one temporary SQLite file with
+normal password hashing and an unusable hosted URL deliberately overridden
+by `SQLITE_PATH`. The real server passed login/me/logout and uncached JSON
+errors, replacement/delayed logout, current roles/inactive accounts, seed/token
+preservation, controlled token-age expiry and expired-token logout. Two
+concurrent HTTP logins both completed and left exactly one valid token.
+The temporary database was removed and server stopped; no default or hosted
+database was used. Local socket access required sandbox permission, as in
+Slice 1; no hosting/provisioning was involved.
+
+The throttle is a per-process locked local-memory cache, not distributed abuse
+protection. Direct peer IP is used; arbitrary forwarded headers cannot evade
+the local limit. Hosted proxy trust/client-IP configuration remains unverified,
+so clients behind an unconfigured proxy would share its limit. This is a
+hosting follow-up, not authorization to change hosting here.
+
+Remaining gaps: PostgreSQL runtime behavior, admin/reset workflows and races,
+business-operation permission integration, UI restoration/Playwright, full
+evaluator reproduction and the existing hosting eligibility/durability gates.
+No password-reset race or frontend outcome is claimed from these backend checks.
+
+### Slice 3 effort and handoff
+
+Slice 3 began at **22:13:13 IST on 1 December 2026**, with a 35-active-minute
+allowance. The first implementation/test segment ran through **22:18:32 IST**
+(5 minutes 19 seconds observed, including tools). The continuation's first
+clock check was **22:44:15 IST**; the intervening **25 minutes 43 seconds**
+were not metered for active work and must not be called active development.
+The closing evidence checkpoint at **22:48:06 IST** records **34 minutes 53 seconds
+wall time**, of which the two observed working segments total **9 minutes 10 seconds**
+including tools. Human-active time was not separately instrumented; the
+unmetered gap is not silently charged as development or erased from deadline
+time. The observed working segments remain below the 35-minute allowance;
+there is no measured active overrun to allocate to contingency.
+
+Staged/unstaged diffs and new files were reviewed; Python syntax, whitespace,
+links/heading anchors, assignment SHA-256, preserved session/other application
+contracts and before/after file/Git-state checks passed. All three checkouts
+started clean on develop: parent `fafacc99cdf52b9273e3dc898944b3f1ea9773cf`, UI
+`63a2f32910f4627512327bed0a2a745433193f41`, API `d0c4918f9237248bfb7980fbe7d64795f85c9070`.
+Changes to API authentication/settings/routes/tests/README and the two parent
+records remain unstaged. Exact indexes, HEADs, branches, submodule pins, UI,
+completed stages, migrations, dependencies, seed and probes are unchanged.
+No installs, hosting changes, provisioning, deployment, staging, commits,
+pushes or later-slice implementation occurred.
+
+Slices 4–13 retain **355 minutes (5 hours 55 minutes)** nominal work plus the
+unchanged **30-minute contingency**: **6 hours 25 minutes** future work,
+excluding later maintenance and extra account-access work. The shared hosting
+deployment/delivery pool is untouched. Prior effort and review/continuation
+gaps remain uncertain; neither the 8–12-hour total nor the deadline is reset.
+The forecast still exceeds the remaining deadline window, with no extension
+assumed. Reforecast later slices from observed outcomes, not a claim that the
+earlier optimistic total has become feasible.
+
+Next is review of Slice 3, then Slice 4 UI foundation/restored sessions if
+separately authorized. No later-slice work started. Hosted verification remains
+pending independently. AI assisted implementation, focused tests, source/diff
+review and documentation; reflect this actual work in UI AI_USAGE when that
+application-document update is authorized.

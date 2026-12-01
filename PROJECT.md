@@ -27,9 +27,9 @@ simulation are outside the planned scope.
 
 ## Overall status
 
-Initial setup, Frame, Explore, Design and Plan are reviewed. Execute Slice 1
-is reviewed; Slice 2's hosting preflight/proposal is prepared with account
-eligibility and persistence gates still open. Remaining application features
+Initial setup, Frame, Explore, Design and Plan are reviewed. Execute Slices 1
+and 2 are reviewed; Slice 3 backend authentication is ready for review.
+Hosting eligibility and persistence gates remain open. Remaining application features
 and deployment have not begun. The public parent coordinates
 the independent public UI/API repositories and is excluded from submission.
 The deadline shortfall and uncertain total active-effort headroom remain explicit.
@@ -40,16 +40,15 @@ The deadline shortfall and uncertain total active-effort headroom remain explici
 - [x] Explore — [completed findings and decisions](docs/stages/stage-2-explore.md).
 - [x] Design — [completed decisions and consistency review](docs/stages/stage-3-design.md).
 - [x] Plan — [accepted slices and timing risks](docs/stages/stage-4-plan.md).
-- [ ] Execute — [Slice 2 preflight/proposal ready for review](docs/stages/stage-5-execute.md#slice-2-hosting-preflight-and-deployment-proposal).
+- [ ] Execute — [Slice 3 authentication results ready for review](docs/stages/stage-5-execute.md#slice-3-backend-authentication-and-current-permissions).
 - [ ] Verify and deliver — not started.
 - [ ] Learn and sustain — not started.
 
 ## Current status and active setup
 
-**Current task:** review the minimal API/PostgreSQL deployment proposal.
-Authenticated Render account facts were inaccessible and remain unverified;
-published limits support conditional feasibility only. No authentication,
-application edits or resource creation occurred in Slice 2.
+**Current task:** review Slice 3 login/me/logout, expiring opaque tokens and
+current-role permission checks. All 51 backend tests and an isolated HTTP
+authentication rehearsal passed. No UI, admin/reset or hosting work occurred.
 
 **Blockers:** the planned work exceeds the remaining submission window;
 prior active effort is unmeasured, so fit within the 8–12-hour total cannot
@@ -58,18 +57,17 @@ Render eligibility, capacity, quota headroom and existing database expiry
 remain unverified; actual new-database expiry and hosted durability require
 separately authorized creation/deployment and checks.
 
-**Next action:** review the proposal, account-access gaps and
-[remaining forecast](docs/stages/stage-5-execute.md#slice-2-handoff-effort-and-remaining-forecast).
-The hosting gate needs authenticated read-only evidence, reviewed production
-configuration and separate authorization for later changes/resources/deployment.
-No authentication work, installs, provisioning, deployment, staging, commits,
-pushes or submission are authorized by this preflight.
+**Next action:** review Slice 3 and the
+[remaining forecast](docs/stages/stage-5-execute.md#slice-3-effort-and-handoff),
+then consider Slice 4 UI foundation/restored sessions under separate scope.
+Hosting verification is still pending and independent. No later-slice work,
+hosting changes, provisioning, deployment, staging, commits, pushes or submission
+are authorized by this slice.
 
-**Review state:** all three repositories were clean at Slice 2 start. Only
-PROJECT.md and the existing Execute record change, unstaged. Both application
-repositories, assignment, completed stage documents, HEADs/indexes and submodule
-pins are preserved. The Execute record distinguishes inspected public sources,
-inaccessible account facts and runtime checks still required.
+**Review state:** all three repositories were clean at Slice 3 start. API auth
+source/tests/settings/routes/README and these parent progress/execution records
+change, unstaged. UI, assignment, completed stages, migrations, dependencies,
+seed and probe code, HEADs/indexes and submodule pins are preserved.
 
 ## Documents
 
@@ -86,6 +84,6 @@ inaccessible account facts and runtime checks still required.
   canonical application-document links and review evidence.
 - [Stage 4 Plan](docs/stages/stage-4-plan.md) — ordered slices, dependencies,
   time allowances, acceptance/learning checks and feasibility risks.
-- [Stage 5 Execute](docs/stages/stage-5-execute.md) — Slice 1 implementation
-  evidence and Slice 2 hosting preflight/proposal, effort and handoffs.
+- [Stage 5 Execute](docs/stages/stage-5-execute.md) — Slice 1 foundation,
+  Slice 2 hosting proposal and Slice 3 authentication evidence and handoffs.
 - [README.md](README.md) — repository links and checkout instructions.
