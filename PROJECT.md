@@ -63,9 +63,9 @@ is a calendar requirement; any active maintenance still counts as effort.
 Keep each application at its repository root. Track UI/API in the parent
 as Git submodules using HTTPS URLs and pinned commits.
 
-Both applications must install, build, test and run independently. Their
-committed content must contain no links, imports, symlinks, required files or
-filesystem dependencies pointing to the parent.
+Both applications must install, build, test and run independently of the
+parent. Their committed content must contain no links, imports, symlinks,
+required files or filesystem dependencies pointing to the parent.
 
 Keep public architecture and product decisions in UI DESIGN.md, and the
 implemented API contract in the API README. Avoid competing copies in the
@@ -190,8 +190,6 @@ They do not require a separate document or an approval at every stage.
 
 ## Development expectations
 
-- Derive commands from actual tooling. Report executed results separately from
-  planned, skipped or unavailable checks.
 - Preserve existing work and applied migrations. Never reset an unspecified
   database or weaken assertions to obtain a passing result.
 - Use develop for unfinished work. Publish child revisions before updating
@@ -202,12 +200,41 @@ They do not require a separate document or an approval at every stage.
   either action.
 - Deployment and form submission require separate explicit authorization.
 
+## Verification
+
+No application manifests or test/build/lint commands exist yet. For parent
+instruction and documentation changes:
+
+1. At start or resume, inspect `git status --short --branch`,
+   `git rev-parse HEAD` and `git diff --cached` in the parent and affected
+   submodules. Check actual state against the current task before trusting
+   historical handoffs; preserve existing work.
+2. From the parent, run `git diff --check` and review `git diff`. Read new
+   files listed by `git ls-files --others --exclude-standard` too; ordinary
+   diffs omit them. Check local links/heading anchors, unresolved placeholders,
+   duplicated guidance and consistency with the assignment and task scope.
+3. Check `shasum -a 256 Design_Round.md` against the preserved original:
+   `781567f428ff0c028353f9fd702194ef5e7c4eaf6e9098e66b53aa7bef2f2a5c`.
+   Confirm out-of-scope files, application contents, Git HEADs and indexes
+   match the starting state. Inspect final status and report exact checks,
+   results and omissions in the current task record.
+
+When application tooling exists, discover checks from each application's
+actual configuration and README; inspect script dependencies and lifecycle
+hooks before running them. Record working directory, relevant environment,
+commands and results. Avoid repeating checks already covered by another
+command, and retain the integrated Delivery acceptance gate. Application
+checks are not applicable to this documentation-only setup. Confirm actual
+agent instruction loading in a fresh session when available; static checks
+alone do not establish that loading occurred.
+
 ## AI workflow and disclosure
 
-Leave ai-dev-workflow for setup Step 3; it has not been applied. That step
-should preserve this workflow and fill only genuine gaps in instructions,
-verification and handoffs, without duplicate rules, empty templates,
-unsupported commands or unnecessary tooling.
+Setup Step 3 applies ai-dev-workflow to the existing guidance. AGENTS.md is
+the agent entry point; this document owns the detailed procedures, usable
+without that skill installed. Future workflow audits should change only
+confirmed gaps, without duplicate rules, empty templates, unsupported
+commands or unnecessary tooling.
 
 Document actual AI assistance, supplied planning material, substantial code
 reuse, corrections, verification and uncertainty in UI AI_USAGE.md.
@@ -216,6 +243,9 @@ The assignment requires an accurate summary of actual AI assistance and
 checks; full conversation exports, private prompts, token logs and
 subscription details are not required. Do not fabricate a development
 narrative or claim that one conversation contains all assistance unless true.
+The UI disclosure currently covers repository setup; include the actual
+Step 2–3 workflow/instruction assistance when application-document edits
+are authorized.
 
 ## Current status and active setup
 
@@ -228,29 +258,48 @@ deployment have not started.
 - [x] Create the public parent and public UI/API repositories; establish
       independent histories, branches, remotes and pinned submodules.
 - [x] Draft the seven-stage workflow, outputs, completion criteria and learning
-      checkpoints in this document; ready for user review.
-- [ ] Apply ai-dev-workflow to fill remaining instruction and coordination gaps.
+      checkpoints in this document; reviewed and pushed by the user.
+- [x] Apply ai-dev-workflow to fill essential instruction, verification and
+      handoff gaps; Step 3 changes are ready for review.
 
-**Current task:** setup Step 2 documentation is prepared for review. Lifecycle
+**Current task:** setup Step 3 documentation is prepared for review. Lifecycle
 work is still in Frame/setup; Explore through Learn and sustain have not been
 completed merely by defining their criteria. Changes remain uncommitted.
 
-**Blockers:** none for this documentation task. Repository visibility was not
-changed; the parent remains public as recorded above.
+**Blockers:** none for this documentation task.
 
 **Next action:** review the parent-document diff and checks, then request any
-revisions or setup Step 3. No implementation, application-document edits,
-commits, pushes, deployment or submission are authorized by this step.
+revisions or the next lifecycle task. No implementation, application-document
+edits, commits, pushes, deployment or submission are authorized by this step.
 
-**Step 2 review evidence:** PROJECT.md defines the workflow and remains the
-single tracker; README.md points to its rules. No extra stage documents were
+**Step 3 handoff:** the starting checkouts were clean on `develop`, at parent
+`9cabbb22bb349082f50f383ed4b43016ad515d12`, UI
+`20b97cdec8d16915a62525904fd7f4eb72cb6274` and API
+`d502ca2461b754d3018055ac5674627c2198216b`. Only AGENTS.md and PROJECT.md
+are changed, uncommitted and unstaged. The entry point and verification/resume
+guidance address missing instructions; status corrections reflect the user's
+Step 2 publication.
+
+**Step 3 checks:** `git diff --check` passed; `shasum -a 256 Design_Round.md`
+matched the original. Inline `python3` checks passed for local links/anchors,
+placeholders, whitespace, stage/budget/acceptance preservation and edit scope.
+A before/after hash and Git-state comparison confirmed the assignment,
+README, configuration, application files, HEADs and indexes were unchanged.
+The diff and new entry point were reviewed manually; a repeated workflow
+audit requires no additional files or adapters. Fresh-session instruction
+loading was not performed; application checks are absent and not applicable.
+Step 3 took approximately five minutes of elapsed reading/editing/checking
+time on 1 December 2026, not a precise active-time measurement. No passive
+dependency or network waits occurred.
+
+**Step 2 review evidence (historical):** PROJECT.md defines the workflow and
+remains the single tracker; README.md points to its rules. No extra stage documents were
 created. Assignment integrity, unchanged Git HEADs/indexes and unchanged
 application working trees passed comparison with this step's starting
 snapshot. Documentation whitespace and local-link checks passed. The existing
-UI AI_USAGE.md edit is from Step 1 and is outside this step's changes. Add this
-workflow assistance to that disclosure when application-document edits are
-authorized. Step 1 effort was unmeasured. Step 2 used approximately four
-minutes for reading, workflow revision and checks on 1 December 2026; this is
+UI AI_USAGE.md edit was from Step 1; the user has since committed and pushed
+that edit and Step 2. Step 1 effort was unmeasured. Step 2 used approximately
+four minutes for reading, workflow revision and checks on 1 December 2026; this is
 an elapsed-session estimate, not a precise active-time measurement. No
 passive dependency or network waits occurred.
 
@@ -260,7 +309,7 @@ passive dependency or network waits occurred.
   [parent](https://github.com/Kashif-Rezwi/wms-development),
   [UI](https://github.com/Kashif-Rezwi/wms-ui),
   [API](https://github.com/Kashif-Rezwi/wms-api).
-- Published baseline commits, present on both `main` and `develop`:
+- Initial published baseline commits (historical setup evidence):
   parent `d86a140b473a31cd15db01162cd00ce5eef3e8c6`,
   UI `d4443c924b8399369347acc8dfeca6322fa9b131`,
   API `d502ca2461b754d3018055ac5674627c2198216b`.
@@ -276,16 +325,24 @@ passive dependency or network waits occurred.
   whitespace checks. The full initial check reported three pre-existing
   trailing-whitespace lines in the preserved assignment; they were not edited.
 - Initial commits and pushes happened before the user introduced the explicit
-  commit/push approval rule. Subsequent PROJECT.md and UI AI_USAGE.md changes
-  remain uncommitted and unstaged for review. No later commits or pushes.
+  commit/push approval rule. At the Step 1 handoff, PROJECT.md and UI AI_USAGE.md
+  updates remained uncommitted for review; the user later published them with
+  Step 2. Current state is recorded above.
 - Active effort was not precisely timed; repository review, setup and
   verification were performed. Passive network waits were not timed
   separately. No runtime testing has occurred. No repository setup blockers.
+
+## Handoffs
 
 At meaningful handoffs, refresh the current task, blockers and next action
 above; include changed files, branches/commits, decisions, actual checks and
 active effort. Preserve substantial earlier evidence as history without
 maintaining another active checklist.
+
+On resume, follow the state checks under Verification. Notes alone do not
+transfer uncommitted files to another checkout; transfer the actual changes
+through a user-controlled patch or separately authorized Git action, then
+confirm the files are available before continuing.
 
 ## Delivery acceptance
 
