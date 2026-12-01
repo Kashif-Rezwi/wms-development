@@ -98,7 +98,7 @@ confirmed the UI, completed stages, API contracts from Models onward, Git HEADs,
 exact indexes, branches and submodule pins were preserved. There are no default
 SQLite files in the API root. No Playwright or UI check was attempted.
 
-The checkouts started clean on develop: parent
+**Slice 1 handoff (historical):** the checkouts started clean on develop: parent
 `ff606e8a3d4deb0723217963bdb08edc142f2ca3`, UI
 `63a2f32910f4627512327bed0a2a745433193f41` and API
 `fcf71e10bef92e11ed4c42e972279e8ac87a9b9c`. All changes remain unstaged,
@@ -124,8 +124,8 @@ waits. Add this slice's actual effort to prior effort, not to a fresh 8–12-hou
 budget. The deadline shortfall remains; finishing the foundation does not make
 the remaining forecast fit tonight. Reassess after the early hosting checkpoint.
 
-Next is review of this slice, then the Plan's early hosting/persistence
-checkpoint if authorized. No hosting activity started here; provisioning,
+At the Slice 1 handoff, next was review, then the Plan's early hosting/persistence
+checkpoint if authorized. No hosting activity started in Slice 1; provisioning,
 deployment, commits and pushes retain separate authorization requirements.
 Authentication is still Slice 3, and no later slice has been implemented.
 The eight-hour opaque-token/sessionStorage/restoration policy remains unchanged.
@@ -136,3 +136,184 @@ reproduction and hosting/durability gates. Accurate UI AI_USAGE updates remain
 a later authorized documentation obligation: AI assisted this implementation,
 test authoring, inspection, checks and the matching-hash correction. The UI
 repository was not changed in this task.
+
+## Slice 2: hosting preflight and deployment proposal
+
+This is a read-only preflight/proposal, not a passed account-eligibility or
+hosted-persistence gate. Slice 1 is reviewed. No application/configuration
+changes, installs, resource creation, deployment or authentication work were
+authorized or performed in Slice 2. Application decisions remain in their
+owning documents; the details below are an unimplemented deployment proposal.
+
+### Access evidence and account gaps
+
+No Render connector or installed Render CLI was available. The environment
+had no `RENDER_API_KEY`, and the documented CLI configuration file was absent;
+no key/token values were read or generated. The agent-browser skill could not
+attach to Chrome via CDP. Desktop browser-tab access was unavailable, and
+native Chrome navigation attempts were stopped by concurrent UI-state guards
+before reaching the Render dashboard. No Render sign-in or authorization was
+performed. An existing warehouse UI tab alone proves neither workspace
+ownership, resource eligibility nor its database's lifetime.
+
+Consequently, all account-specific facts remain **unverified**: workspace
+plan/card-free eligibility and restrictions; free PostgreSQL slot availability;
+regional compute capacity; instance hours, pipeline minutes and bandwidth
+remaining; existing service consumption; database storage used; and any
+existing database's creation/expiry timestamps. No existing database is
+selected for reuse. An authenticated read-only dashboard/API inspection must
+resolve these before approving creation or reuse; do not replace another
+database or infer that an available free slot exists.
+
+### Published limits and lifetime assessment
+
+Current [Render free-service documentation](https://render.com/docs/free)
+states one active Free Postgres database per workspace, 1 GB storage and
+expiration 30 days after creation. An expired database is inaccessible; its
+upgrade grace period is not extra usable demonstration time. Free web-service
+hours total 750 per workspace per calendar month. Bandwidth and pipeline
+allowances are shared, and exhaustion can suspend services or block builds.
+These are provider limits, not verified account headroom.
+
+The required period ends **15 December 2026, 23:59 IST** (14 days after the
+unchanged deadline). **Inference:** a new Free database created around
+1 December should outlast that date under the published 30-day rule; its
+actual creation/expiry can only be confirmed after authorized creation. Reuse
+requires reading the existing database's actual expiry and confirming it is
+strictly later than the required end, along with ownership, data and capacity.
+Neither database age nor a resource name is adequate evidence.
+
+A continuously active API from the first preflight clock check, **21:57 IST
+on 1 December**, through the required end would use about **338 hours**.
+That is a conservative planning calculation, not a usage reading. The actual
+remaining workspace hours must cover this API plus other services; build and
+bandwidth headroom must separately cover API work and the later static UI.
+Sleep can reduce runtime usage but is not the basis for claiming sufficient
+quota. Quota/capacity and the qualified availability period remain open gates.
+
+### Concrete minimal proposal and missing production configuration
+
+- **Resources:** one Free Python web service sourced from the independent
+  `wms-api` repository root, plus a dedicated Free PostgreSQL database in the
+  same region. Use the database's internal TLS URL, which the existing parser
+  supports with `sslmode=require`. Select the Free compute tier explicitly;
+  do not add a payment method, paid disk, worker or cron. Exact workspace,
+  region availability, names and database version remain to be verified.
+  [PostgreSQL connections](https://render.com/docs/postgresql-creating-connecting)
+- **Runtime/source:** pin `PYTHON_VERSION=3.13.7` to the locally exercised
+  runtime rather than Render's default. Add and test a compatible pinned
+  Gunicorn dependency, which is currently absent. Proposed start command is
+  `python -m gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 2`.
+  It is not runnable from the current requirements. Deploy an explicitly
+  reviewed published commit with auto-deploy off; the existing foundation
+  commit is not yet a production-ready candidate.
+  [Python version](https://render.com/docs/python-version),
+  [web-service binding](https://render.com/docs/web-services),
+  [manual deploy control](https://render.com/docs/deploys#manual-deploys)
+- **Environment:** set a private random `DJANGO_SECRET_KEY`,
+  `DJANGO_DEBUG=false`, exact `DJANGO_ALLOWED_HOSTS` and `DATABASE_URL`.
+  Leave `SQLITE_PATH` absent, not empty, so it cannot override PostgreSQL.
+  Add a hosted-only guard rejecting SQLite/missing database configuration,
+  plus a bounded PostgreSQL connection timeout. Set `CORS_ALLOWED_ORIGINS`
+  to the eventual exact UI HTTPS origin; keep it empty for this API-only
+  probe until that origin is known. Supply all six `EVAL_*` values privately
+  using hosted `demo_admin`, `demo_auditor`, `demo_technician` and three distinct
+  disposable passwords matching the existing policy. Do not import local
+  `.env` or the evaluator-only signing key into hosting.
+- **HTTPS configuration:** add environment-scoped trusted-proxy HTTPS handling
+  (`SECURE_PROXY_SSL_HEADER`) and redirect policy (`SECURE_SSL_REDIRECT`)
+  after checking Render's forwarded-header behavior, preserving evaluator
+  loopback HTTP. Run Django's deployment checks against
+  the actual production configuration and review applicable findings.
+  No Django static assets/admin pages exist in this JSON-only slice, so do
+  not add WhiteNoise/collectstatic merely because a quickstart includes them.
+  [Django deployment guidance](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/),
+  [trusted proxy setting](https://docs.djangoproject.com/en/5.2/ref/settings/#secure-proxy-ssl-header)
+- **Build/setup:** propose a fail-fast build sequence:
+  `python -m pip install -r requirements.txt`, then
+  `python manage.py migrate --noinput`, then `python manage.py seed_demo`.
+  These are proposal steps, not commands run in this preflight. Put the
+  reviewed sequence in the API's build script only when application edits
+  are authorized. Free services lack shell/one-off jobs, and pre-deploy
+  commands require paid compute, so this cannot depend on either. Database
+  migrations/seed can have committed before a later deployment failure;
+  a failed deploy does not imply database rollback. Keep later migrations
+  compatible with the currently live revision.
+  [Render Django build preparation](https://render.com/docs/deploy-django),
+  [deploy phases](https://render.com/docs/deploys#deploy-steps)
+- **Readiness:** configure Render's health-check path as `/ready/`, with
+  `/health/` reserved for independent process reachability. Start only the
+  production server at boot, not reseeding on every wake. Existing PostgreSQL
+  configuration, migrations and seed are a starting point; their hosted
+  behavior is not proven by the local SQLite checks.
+
+This proposal publishes only the Slice 1 probes. It does not provide login,
+warehouse workflows or a submission-ready application. No resource should be
+created until missing production changes are concrete/reviewed and separate
+commit, push, provisioning and deployment permissions are obtained as needed.
+The Render direction remains conditional; the already documented database
+contingency is considered only if an actual Render constraint prevents it.
+
+### Checks required after separate authorization
+
+1. Before creation/reuse, verify the authenticated workspace, card-free tier,
+   active free-database count, resource capacity and all remaining quotas.
+   For reuse also inspect actual expiry and confirm the database belongs to
+   this project with no unrelated workload; do not migrate an unverified store.
+2. After creating an approved dedicated database, record its actual expiry,
+   region/version/tier and usable storage. Confirm PostgreSQL is selected,
+   run migrations and seed noninteractively, and verify migration state plus
+   25 locations, eight initial pallets, one shuttle and three supplied accounts.
+   Validate passwords privately without exposing them in logs.
+3. Check HTTPS probe JSON and no-store headers: `/health/` active and
+   `/ready/` ready after initialization. An isolated uninitialized or
+   unreachable database must produce `503 not_ready`; do not disrupt a reused
+   or shared database to test failure. Validate allowed Host, proxy/redirect
+   behavior and exact-origin CORS; no authentication endpoint is expected yet.
+4. Using an authorized database client, capture a non-secret row fingerprint
+   including stable IDs, counts, quantities, versions and original loaded-at
+   values. Restart only the API against the same managed database; confirm
+   readiness and the unchanged fingerprint afterward. Repeat seed/redeploy
+   must preserve existing data; recreating fixture counts alone is not proof
+   of persistence. Free Render shell is not assumed: use an approved TLS
+   client connection for the queries (the external TLS URL for a local client),
+   without logging connection credentials.
+5. Record the exact deployed revision, URLs, actual expiry, quota readings,
+   startup/recovery limitations and any failed/skipped checks. The 14-day
+   calendar availability obligation remains future sustainment evidence.
+
+None of these hosted/runtime checks ran here. Prior Slice 1 results remain
+historical local evidence, not a PostgreSQL or Render verification claim.
+
+### Slice 2 handoff, effort and remaining forecast
+
+All three repositories started clean on develop: parent
+`1309dd39feceb3a686e02c82833c998faf2e410b`, UI
+`63a2f32910f4627512327bed0a2a745433193f41`, API
+`d0c4918f9237248bfb7980fbe7d64795f85c9070`. The old unstaged Slice 1 notes
+above describe that historical handoff. Slice 2 changes only PROJECT.md and
+this record, unstaged; application files, contracts, assignment, HEADs,
+indexes and submodule pins are preserved.
+
+The preflight began at **21:57:00 IST on 1 December 2026**, targeting 15 active
+minutes. The closing evidence checkpoint at **22:06:35 IST** records
+**9 minutes 35 seconds elapsed**, including source research, access attempts,
+proposal writing and tool waits. Human active time was not separately metered;
+the observed span remains within the allowance. Local links/heading anchors,
+staged/unstaged diff and whitespace reviews, timezone/forecast arithmetic,
+assignment SHA-256 and exact file/Git-state preservation checks passed.
+Both applications remain clean; only these two parent documents are unstaged.
+No application/runtime or hosted persistence checks were run in this slice.
+Account access and runtime persistence remain unverified, so the full hosting
+gate has not passed even though this preflight/proposal is ready for review.
+
+Slices 3–13 retain **390 minutes (6 hours 30 minutes)** nominal work plus the
+unchanged **30-minute contingency**: **7 future active hours**, before later
+maintenance and any extra work needed to resolve inaccessible account facts.
+The shared 30-minute deployment/delivery pool in Slice 13 is untouched; this
+preflight did not consume it. At preflight start only **122 minutes** remained
+before the deadline, so the future forecast already exceeded that window by
+**4 hours 58 minutes**, before review/waits. Add actual Slice 1/Slice 2 effort
+and earlier unmeasured work; do not reset the total 8–12-hour budget or assume
+an extension. Review the proposal/account gaps before any further authorization.
+Slice 3 authentication has not begun.
