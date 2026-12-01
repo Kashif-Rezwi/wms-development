@@ -30,36 +30,42 @@ simulation are outside the planned scope.
 Initial setup, Frame, Explore and Design are complete. No application
 implementation, runtime verification or deployment has begun. The public parent coordinates the
 independent public UI/API repositories and is excluded from submission.
+Plan is prepared for review, with a deadline shortfall and uncertain total
+active-effort headroom explicitly recorded.
 
 ## Lifecycle tracker
 
 - [x] Frame — [completed framing](docs/stages/stage-1-framing.md).
 - [x] Explore — [completed findings and decisions](docs/stages/stage-2-explore.md).
 - [x] Design — [completed decisions and consistency review](docs/stages/stage-3-design.md).
-- [ ] Plan — not started.
+- [ ] Plan — [ordered slices and timing ready for review](docs/stages/stage-4-plan.md).
 - [ ] Execute — not started.
 - [ ] Verify and deliver — not started.
 - [ ] Learn and sustain — not started.
 
 ## Current status and active setup
 
-**Current task:** Design documentation corrections and consistency review are complete.
-Core features take priority; the server-active indicator stays near the end.
-Plan has not begun.
+**Current task:** review the implementation plan and its budget/deadline
+feasibility. Required workflows, quality, verification and delivery have
+bounded allowances; the server-active indicator stays near the end.
+Execute has not begun.
 
-**Blockers:** none for Design. Render account eligibility, free
-capacity and database expiry remain unverified before authorized provisioning;
-[remaining risks](docs/stages/stage-2-explore.md#review-decisions-and-remaining-risks)
-are explicit.
+**Blockers:** the planned work exceeds the remaining submission window;
+prior active effort is unmeasured, so fit within the 8–12-hour total cannot
+be confirmed. See [timing and shortfall](docs/stages/stage-4-plan.md#budget-and-deadline-feasibility).
+Render eligibility, capacity, expiry and durability remain later authorized
+hosting checks.
 
-**Next action:** review these documentation corrections, then request Plan.
-No implementation, installation, provisioning,
-deployment, staging, commits, pushes or submission are authorized.
+**Next action:** review the plan and timing shortfall, then authorize the
+recommended first Execute slice: API foundation, data and repeatable seed.
+This task authorizes no implementation, installation, provisioning, deployment,
+staging, commits, pushes or submission.
 
-**Review state:** staged PROJECT.md, Design stage, UI DESIGN.md and API README
-versions are preserved. Corrections to those files and the Explore note are
-unstaged. Documentation checks passed; [review evidence](docs/stages/stage-3-design.md#validation-and-observed-effort)
-records scope and gaps. No runtime verification occurred.
+**Review state:** all three repositories were clean at Plan start. Only
+PROJECT.md is modified and the Stage 4 document is untracked; both are unstaged.
+Application files, Git HEADs, indexes and submodule pins are preserved.
+[Plan review evidence](docs/stages/stage-4-plan.md#planning-review-evidence)
+records documentation checks and remaining gaps; no runtime verification occurred.
 
 ## Documents
 
@@ -74,4 +80,6 @@ records scope and gaps. No runtime verification occurred.
   recommendations, trade-offs and remaining feasibility risks.
 - [Stage 3 Design](docs/stages/stage-3-design.md) — development reasoning,
   canonical application-document links and review evidence.
+- [Stage 4 Plan](docs/stages/stage-4-plan.md) — ordered slices, dependencies,
+  time allowances, acceptance/learning checks and feasibility risks.
 - [README.md](README.md) — repository links and checkout instructions.
