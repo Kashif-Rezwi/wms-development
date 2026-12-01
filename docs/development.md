@@ -174,8 +174,7 @@ They do not require a separate document or an approval at every stage.
 
 ## Verification
 
-No application manifests or test/build/lint commands exist yet. For parent
-instruction and documentation changes:
+For parent instruction and documentation changes:
 
 1. At start or resume, inspect `git status --short --branch`,
    `git rev-parse HEAD` and `git diff --cached` in the parent and affected
@@ -198,7 +197,8 @@ hooks before running them. Record working directory, relevant environment,
 commands and results. Avoid repeating checks already covered by another
 command, and retain the integrated
 [Delivery acceptance](stages/stage-1-framing.md#delivery-acceptance) gate. Application
-checks are not applicable to this documentation-only setup. Confirm actual
+checks are required when relevant application code changes; documentation-only
+checks do not establish runtime behavior. Confirm actual
 agent instruction loading in a fresh session when available; static checks
 alone do not establish that loading occurred.
 

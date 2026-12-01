@@ -27,28 +27,27 @@ simulation are outside the planned scope.
 
 ## Overall status
 
-Initial setup, Frame, Explore and Design are complete. No application
-implementation, runtime verification or deployment has begun. The public parent coordinates the
-independent public UI/API repositories and is excluded from submission.
-Plan is prepared for review, with a deadline shortfall and uncertain total
-active-effort headroom explicitly recorded.
+Initial setup, Frame, Explore, Design and Plan are reviewed. Execute Slice 1
+implements the API foundation and isolated backend verification; the remaining
+application features and deployment have not begun. The public parent coordinates
+the independent public UI/API repositories and is excluded from submission.
+The deadline shortfall and uncertain total active-effort headroom remain explicit.
 
 ## Lifecycle tracker
 
 - [x] Frame — [completed framing](docs/stages/stage-1-framing.md).
 - [x] Explore — [completed findings and decisions](docs/stages/stage-2-explore.md).
 - [x] Design — [completed decisions and consistency review](docs/stages/stage-3-design.md).
-- [ ] Plan — [ordered slices and timing ready for review](docs/stages/stage-4-plan.md).
-- [ ] Execute — not started.
+- [x] Plan — [accepted slices and timing risks](docs/stages/stage-4-plan.md).
+- [ ] Execute — [Slice 1 results ready for review](docs/stages/stage-5-execute.md).
 - [ ] Verify and deliver — not started.
 - [ ] Learn and sustain — not started.
 
 ## Current status and active setup
 
-**Current task:** review the implementation plan and its budget/deadline
-feasibility. Required workflows, quality, verification and delivery have
-bounded allowances; the server-active indicator stays near the end.
-Execute has not begun.
+**Current task:** review Slice 1: API foundation, models/migration, atomic
+seed and health/readiness. The 23 backend tests and isolated CLI/HTTP restart
+checks passed. No later slice or UI implementation has begun.
 
 **Blockers:** the planned work exceeds the remaining submission window;
 prior active effort is unmeasured, so fit within the 8–12-hour total cannot
@@ -56,16 +55,18 @@ be confirmed. See [timing and shortfall](docs/stages/stage-4-plan.md#budget-and-
 Render eligibility, capacity, expiry and durability remain later authorized
 hosting checks.
 
-**Next action:** review the plan and timing shortfall, then authorize the
-recommended first Execute slice: API foundation, data and repeatable seed.
-This task authorizes no implementation, installation, provisioning, deployment,
-staging, commits, pushes or submission.
+**Next action:** review the Slice 1 diff/results and the
+[remaining forecast](docs/stages/stage-5-execute.md#effort-risks-and-next-handoff),
+then decide whether to proceed to the early hosting/persistence checkpoint.
+No hosting, provisioning, UI work, staging, commits, pushes or submission
+are authorized; deployment and publication still need separate permission.
 
-**Review state:** all three repositories were clean at Plan start. Only
-PROJECT.md is modified and the Stage 4 document is untracked; both are unstaged.
-Application files, Git HEADs, indexes and submodule pins are preserved.
-[Plan review evidence](docs/stages/stage-4-plan.md#planning-review-evidence)
-records documentation checks and remaining gaps; no runtime verification occurred.
+**Review state:** all three repositories were clean at Slice 1 start. API
+foundation/setup/test changes and the parent tracker, development-guide
+correction and new Execute record are unstaged. The UI, assignment, completed
+stage documents, Git HEADs/indexes and submodule pins are preserved.
+[Execute evidence](docs/stages/stage-5-execute.md#verification-performed) records
+actual checks and gaps; no authentication or hosted behavior is claimed.
 
 ## Documents
 
@@ -82,4 +83,6 @@ records documentation checks and remaining gaps; no runtime verification occurre
   canonical application-document links and review evidence.
 - [Stage 4 Plan](docs/stages/stage-4-plan.md) — ordered slices, dependencies,
   time allowances, acceptance/learning checks and feasibility risks.
+- [Stage 5 Execute](docs/stages/stage-5-execute.md) — Slice 1 implementation,
+  verification, explanation, observed effort and next handoff.
 - [README.md](README.md) — repository links and checkout instructions.
