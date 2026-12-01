@@ -27,14 +27,14 @@ simulation are outside the planned scope.
 
 ## Overall status
 
-Initial setup and Frame are complete. No application implementation, runtime
+Initial setup, Frame and Explore are complete. No application implementation, runtime
 verification or deployment has begun. The public parent coordinates the
 independent public UI/API repositories and is excluded from submission.
 
 ## Lifecycle tracker
 
 - [x] Frame — [completed framing](docs/stages/stage-1-framing.md).
-- [ ] Explore — not started.
+- [x] Explore — [completed findings and decisions](docs/stages/stage-2-explore.md).
 - [ ] Design — not started.
 - [ ] Plan — not started.
 - [ ] Execute — not started.
@@ -43,19 +43,22 @@ independent public UI/API repositories and is excluded from submission.
 
 ## Current status and active setup
 
-**Current task:** Stage 1 framing is updated to focus on the required features,
-with the two administrative evidence sections removed. Ready for review;
-Explore has not begun.
+**Current task:** Explore is complete. Opaque tokens are confirmed; core
+features take priority and the server-active indicator is deferred until near
+the end. The handoff is ready for Design, which has not begun.
 
-**Blockers:** none for Frame. Later choices are listed under
-[remaining technical decisions](docs/stages/stage-1-framing.md#remaining-technical-decisions).
+**Blockers:** none for Design. Render account eligibility, free
+capacity and database expiry remain unverified before authorized provisioning;
+[remaining risks](docs/stages/stage-2-explore.md#review-decisions-and-remaining-risks)
+are explicit.
 
-**Next action:** review the Stage 1 update, then explicitly request Explore.
-No implementation, staging, commits, pushes, deployment or submission are
-authorized.
+**Next action:** Design the core workflows using the agreed opaque tokens;
+keep indicator integration near the end. No implementation, installation,
+provisioning, deployment, staging,
+commits, pushes or submission are authorized.
 
-**Review state:** existing staged changes and submodule differences are
-preserved. This task's documentation edits remain unstaged.
+**Review state:** existing staged PROJECT.md/Explore edits and application
+state remain preserved; close-out edits are unstaged.
 
 ## Documents
 
@@ -66,4 +69,6 @@ preserved. This task's documentation edits remain unstaged.
 - [Stage 1 framing](docs/stages/stage-1-framing.md) — required behavior,
   evaluation/delivery criteria, constraints, remaining technical decisions
   and the understanding explanation.
+- [Stage 2 Explore](docs/stages/stage-2-explore.md) — official-source findings,
+  recommendations, trade-offs and remaining feasibility risks.
 - [README.md](README.md) — repository links and checkout instructions.
