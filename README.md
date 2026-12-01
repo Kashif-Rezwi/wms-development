@@ -3,7 +3,8 @@
 Coordination for the Warehouse Management System take-home project. This
 repository is not part of the assessment submission.
 
-[PROJECT.md](PROJECT.md) owns scope, workflow, progress and handoffs.
+[PROJECT.md](PROJECT.md) owns scope, the seven-stage workflow and completion
+criteria, the single progress tracker and handoffs.
 [Design_Round.md](Design_Round.md) is the unchanged assignment brief.
 
 The applications have independent public repositories and are tracked here
@@ -29,7 +30,6 @@ git -C wms-ui switch develop
 git -C wms-api switch develop
 ```
 
-Publish application commits before updating their pinned revisions here.
-Use `develop` for ongoing work; promotion to `main` requires review and
-authorization. Each application is intended to install and run independently;
-its own README documents its implementation and setup status.
+Follow the [development and authorization rules](PROJECT.md#development-expectations)
+before changing or publishing work. Each application's own README documents
+its implementation and independent setup status.
