@@ -3,12 +3,17 @@
 This checkout coordinates the WMS take-home project. Start with
 [PROJECT.md](PROJECT.md) and its [current task](PROJECT.md#current-status-and-active-setup).
 
-Follow its [repository ownership](PROJECT.md#repository-ownership),
-[seven-stage workflow](PROJECT.md#seven-stage-workflow) and
-[authorization rules](PROJECT.md#development-expectations).
+Follow the [development guide](docs/development.md) for
+[repository/document ownership](docs/development.md#repository-ownership),
+[the seven-stage workflow](docs/development.md#seven-stage-workflow),
+[authorization](docs/development.md#development-expectations),
+[verification](docs/development.md#verification) and
+[handoffs](docs/development.md#handoffs).
 
-Use its [verification procedure](PROJECT.md#verification) for startup and
-checks, and its [handoff guidance](PROJECT.md#handoffs) when resuming or
-transferring work. Read applicable scoped instructions and the unchanged
-[assignment](Design_Round.md) when relevant to the task. Keep progress in
-PROJECT.md rather than in this entry point.
+Put substantive stage work in dedicated documents under `docs/stages/`;
+[Stage 1 framing](docs/stages/stage-1-framing.md) is established. Create later
+stage documents only when substantive work begins. PROJECT.md owns concise
+purpose, scope and key constraints alongside the single lifecycle tracker,
+current task, blockers, next action and links.
+Read applicable scoped instructions and the unchanged
+[assignment](Design_Round.md) when relevant to the task.
