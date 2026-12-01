@@ -27,8 +27,8 @@ simulation are outside the planned scope.
 
 ## Overall status
 
-Initial setup, Frame, Explore, Design and Plan are reviewed. Execute Slices 1
-and 2 are reviewed; Slice 3 backend authentication is ready for review.
+Initial setup, Frame, Explore, Design and Plan are reviewed. Execute Slices 1–3
+are reviewed; Slice 4 UI foundation/restored sessions are ready for review.
 Hosting eligibility and persistence gates remain open. Remaining application features
 and deployment have not begun. The public parent coordinates
 the independent public UI/API repositories and is excluded from submission.
@@ -40,15 +40,15 @@ The deadline shortfall and uncertain total active-effort headroom remain explici
 - [x] Explore — [completed findings and decisions](docs/stages/stage-2-explore.md).
 - [x] Design — [completed decisions and consistency review](docs/stages/stage-3-design.md).
 - [x] Plan — [accepted slices and timing risks](docs/stages/stage-4-plan.md).
-- [ ] Execute — [Slice 3 authentication results ready for review](docs/stages/stage-5-execute.md#slice-3-backend-authentication-and-current-permissions).
+- [ ] Execute — [Slice 4 UI/session results ready for review](docs/stages/stage-5-execute.md#slice-4-ui-foundation-and-restored-sessions).
 - [ ] Verify and deliver — not started.
 - [ ] Learn and sustain — not started.
 
 ## Current status and active setup
 
-**Current task:** review Slice 3 login/me/logout, expiring opaque tokens and
-current-role permission checks. All 51 backend tests and an isolated HTTP
-authentication rehearsal passed. No UI, admin/reset or hosting work occurred.
+**Current task:** review Slice 4 login, restored sessions, API client and
+responsive role-aware navigation. Build, 11 real-API browser tests and a
+controlled-expiry browser check passed. Later feature pages remain pending.
 
 **Blockers:** the planned work exceeds the remaining submission window;
 prior active effort is unmeasured, so fit within the 8–12-hour total cannot
@@ -57,17 +57,18 @@ Render eligibility, capacity, quota headroom and existing database expiry
 remain unverified; actual new-database expiry and hosted durability require
 separately authorized creation/deployment and checks.
 
-**Next action:** review Slice 3 and the
-[remaining forecast](docs/stages/stage-5-execute.md#slice-3-effort-and-handoff),
-then consider Slice 4 UI foundation/restored sessions under separate scope.
+**Next action:** review Slice 4 and the
+[remaining forecast](docs/stages/stage-5-execute.md#slice-4-effort-git-state-and-next-handoff),
+then consider Slice 5 warehouse API/integrity under separate scope.
 Hosting verification is still pending and independent. No later-slice work,
 hosting changes, provisioning, deployment, staging, commits, pushes or submission
 are authorized by this slice.
 
-**Review state:** all three repositories were clean at Slice 3 start. API auth
-source/tests/settings/routes/README and these parent progress/execution records
-change, unstaged. UI, assignment, completed stages, migrations, dependencies,
-seed and probe code, HEADs/indexes and submodule pins are preserved.
+**Review state:** all three repositories started clean. UI foundation/tests/docs
+and parent progress/evidence plus the stale disclosure-note correction are
+unstaged. API tracked files, assignment, completed stages, HEADs/indexes and
+submodule pins are preserved; separately appearing ignored local env/data and
+existing development processes are left untouched.
 
 ## Documents
 
@@ -84,6 +85,6 @@ seed and probe code, HEADs/indexes and submodule pins are preserved.
   canonical application-document links and review evidence.
 - [Stage 4 Plan](docs/stages/stage-4-plan.md) — ordered slices, dependencies,
   time allowances, acceptance/learning checks and feasibility risks.
-- [Stage 5 Execute](docs/stages/stage-5-execute.md) — Slice 1 foundation,
-  Slice 2 hosting proposal and Slice 3 authentication evidence and handoffs.
+- [Stage 5 Execute](docs/stages/stage-5-execute.md) — foundation, hosting
+  proposal, authentication and UI/session evidence, effort and handoffs.
 - [README.md](README.md) — repository links and checkout instructions.

@@ -323,6 +323,8 @@ Slice 3 authentication has not begun.
 
 ## Slice 3: backend authentication and current permissions
 
+**Reviewed Slice 3 evidence:** the handoff below precedes the authorized UI work.
+
 Only Slice 3 was authorized. Implemented login, `/api/auth/me/` and logout,
 the expiring opaque-token authenticator, reusable role permission classes,
 the JSON error handler and process-local login throttle. Existing token
@@ -446,3 +448,145 @@ separately authorized. No later-slice work started. Hosted verification remains
 pending independently. AI assisted implementation, focused tests, source/diff
 review and documentation; reflect this actual work in UI AI_USAGE when that
 application-document update is authorized.
+
+## Slice 4: UI foundation and restored sessions
+
+Implemented the UI-root React/TypeScript/Vite foundation, native fetch client,
+AuthProvider, accessible login and responsive role-aware navigation. Warehouse,
+shuttle, dashboard and user-administration routes are explicitly pending; no
+business pages, Radix dialogs or server-active indicator were implemented.
+The API code and application contracts were not changed. UI README/DESIGN and
+AI_USAGE now distinguish implemented behavior, future scope and actual assistance.
+The development guide's stale setup-only disclosure sentence was refreshed.
+
+The `frontend-ui-engineering` skill guided implementation; the bundled
+`web-design-guidelines` supplied the focused source review. Existing stack and
+architecture remain intact: no styling/state/component platform or extra
+review tool was added from skill examples. Official Vite/Router/Playwright
+references and resolved npm versions informed compatibility. Tested runtime is
+Node 24.14.1/npm 11.11.0, with exact dependencies and lockfile in the UI.
+The initial install used the shell's Node 26 and reported an engine warning;
+subsequent install reconciliation, build and browser verification used Node 24.
+
+### Session states and safeguards
+
+- **Signed out:** no trusted identity or token; show the accessible login form.
+- **Signing in:** one submitted login is pending, with busy feedback.
+- **Validating:** a restored token is not yet a trusted identity. `/me/` must
+  succeed before protected content or current-role navigation appears.
+- **Authenticated:** the API-confirmed identity permits navigation. Identity
+  checks run every two seconds while visible and on focus; successful background
+  reads keep the current page mounted.
+- **Retryable:** temporary network/server failure retains the token and offers
+  validation retry or deliberate sign-out, with protected content withheld.
+
+The stored login expiry is never renewed by reload or validation. Logout/401
+clears stored and in-memory session state. Request cancellation is combined with
+a generation guard, so an old response cannot overwrite or sign out a newer
+session even if cancellation is ineffective. A lost logout response reports
+unconfirmed server revocation without restoring private state.
+
+### Slice 4 checks and focused UI review
+
+Using the UI root on Node 24, TypeScript and `npm run build` passed. Configuration
+checks verified API alias precedence, explicit HOST/PORT, rejection of invalid
+ports, strict occupied-port failure and exactly one exported public API value.
+Automatic `VITE_*` exposure is disabled; arbitrary environment values are not
+exported. A build without an API URL failed clearly as intended.
+
+An existing checkout Vite process prevented a second CLI instance. It and its
+local configuration were preserved. Verification instead used a temporary
+copy of the UI sources with a separate cache, ports and an owned temporary
+SQLite database, migrated/seeded from the unchanged API. Normal password hashing
+and all six disposable `EVAL_*` variables were supplied privately. No default,
+shared local or hosted database was used by these checks.
+
+**11 Chromium Playwright tests passed, zero failures/skips**, using the real API:
+login, delayed reload validation before protected content, unchanged stored
+expiry, logout and real replacement-token 401 cleanup, network/503 recovery,
+late old-session success/401 with cancellation deliberately ineffective,
+all-role navigation/direct-route guards, keyboard/focus/mobile layout and a
+lost real logout response. The strengthened stale-response checks wait for the
+old response to finish before assessing the newer session. The full JSON reporter
+respected `PLAYWRIGHT_JSON_OUTPUT_FILE`; there is no Playwright `webServer`.
+The final repeat passed all 11 tests in 9.3 seconds. The browser was installed
+Chrome for Testing 151 via the explicit executable-path override.
+
+A supplemental browser check aged only a token in the owned test database.
+The real API returned `401 token_expired`; reload cleared stored/in-memory
+state with no protected content. It is separate from the portable 11-test suite,
+which needs no direct database access. Fault injection in that suite supplies
+transport failures/timing only; it does not replace successful API authentication.
+
+Desktop/320px screenshots and agent-browser login inspection complemented the
+source review. Focused `web-design-guidelines` findings at the final source:
+
+- `src/App.tsx:44` — pass: labels, names, autocomplete, native validation and
+  busy feedback; invalid-login feedback receives keyboard focus.
+- `src/App.tsx:98` — pass: skip link, semantic navigation, current-page links,
+  role guards and no unvalidated identity in the session gate.
+- `src/styles.css:16` — pass: visible focus, non-colour text, wrapping long
+  identity content and usable controls at 320/768/1024/1440px. No page overflow
+  or JavaScript page errors appeared in the tested navigation flows.
+
+Review fixes retained mounted pages during successful background validation,
+removed an empty CSS import and disabled automatic environment-prefix export.
+No outstanding issue was found in this focused implemented scope; screen-reader
+use and a comprehensive accessibility audit were not performed. A config-check
+fixture initially inherited the user's `.env`; moving the fixture to an empty
+temporary directory verified the aliases without changing that local file.
+Final review also aligned the authenticated login redirect with the requested
+known internal route and verified allowed/denied deep links for all three roles.
+An interim fresh-server rerun failed before React mounted: three tests timed
+out, one was interrupted and seven did not run. The busy-port harness probe
+had shared the verification server's optimizer cache, causing stale optimized
+dependency responses. Separating that probe's cache resolved the harness fault;
+the complete 11-test run then passed without weakening assertions.
+
+Full JSON and two screenshots are retained locally under ignored UI
+`test-results/`; they are not source/submission artifacts. The isolated test
+servers, browser and temporary data are stopped/removed at handoff. The user's
+existing development processes are not stopped.
+
+### Slice 4 effort, Git state and next handoff
+
+Slice 4 began at **23:03:06 IST on 1 December 2026**, with a 40-active-minute
+allowance. The closing evidence checkpoint at **23:25:28 IST** records
+**22 minutes 22 seconds elapsed**, including installs, browser/tool waits, the
+interrupted harness run, its correction, review and documentation. Active human
+effort is not separately instrumented; the observed span is an upper bound at
+that checkpoint and remains within the allowance. Earlier effort remains
+unmeasured, with no deadline extension or budget reset assumed. No contingency
+was silently consumed to conceal a runtime-check failure.
+
+All three checkouts started clean on develop: parent
+`86181450a714e8f04119d3f2a00cd3e7e3d3fbff`, UI
+`63a2f32910f4627512327bed0a2a745433193f41`, API
+`70d48ab190f0fb59e6ab16d4a96b3b110bf6dbcc`.
+API tracked files, assignment,
+completed stages, instruction entry point and standing UI guidance are preserved.
+Local UI/API `.env` files and an API `local.sqlite3` appeared independently
+during the task; they and the existing servers were left untouched. Their
+changing runtime data is not claimed byte-for-byte unchanged. Only the owned
+temporary database was altered for the expiry check.
+
+Final staged/unstaged diffs and new files were reviewed. Local links/heading
+anchors, source whitespace, exact dependency pins/lock consistency, report
+contents, ignored artifacts, assignment SHA-256 and preservation checks passed.
+Git HEADs, exact indexes, branches, submodule pins and completed stages match
+the starting snapshot. Our changes are limited to the UI foundation/tests/docs
+and three parent documents; all are unstaged. No hosting, provisioning,
+staging, commits, pushes or later-slice implementation occurred.
+
+Slices 5–13 retain **315 minutes (5 hours 15 minutes)** nominal work plus
+**30 minutes contingency**: **5 hours 45 minutes** future active work, before
+later maintenance and account-access gaps. The shared hosting/delivery pool
+remains untouched. This still exceeds tonight's deadline window; add actual
+Slice 4 and prior effort to the same 8–12-hour total. Do not claim feasibility
+from the smaller observed Slice 4 duration or remove required verification.
+
+Next is Slice 4 review, then the planned Slice 5 warehouse API/integrity only
+if authorized. No later-slice or hosting implementation started. Remaining gaps:
+the warehouse/admin/dashboard/shuttle workflows, separate timeout browser case,
+PostgreSQL runtime, screen-reader use, full evaluator reproduction and hosting
+eligibility/durability. The selected server-active indicator stays near the end.

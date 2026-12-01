@@ -222,9 +222,8 @@ The assignment requires an accurate summary of actual AI assistance and
 checks; full conversation exports, private prompts, token logs and
 subscription details are not required. Do not fabricate a development
 narrative or claim that one conversation contains all assistance unless true.
-The UI disclosure currently covers repository setup; include the actual
-workflow/instruction and Frame assistance when application-document edits
-are authorized.
+UI AI_USAGE.md owns the current disclosure; keep it aligned with actual
+design, implementation, reuse, corrections and verification as work proceeds.
 
 ## Handoffs
 
