@@ -1,0 +1,8 @@
+[submodule "wms-ui"]
+	path = wms-ui
+	url = https://github.com/Kashif-Rezwi/wms-ui.git
+	branch = develop
+[submodule "wms-api"]
+	path = wms-api
+	url = https://github.com/Kashif-Rezwi/wms-api.git
+	branch = develop
