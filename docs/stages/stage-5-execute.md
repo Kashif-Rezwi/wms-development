@@ -590,3 +590,146 @@ if authorized. No later-slice or hosting implementation started. Remaining gaps:
 the warehouse/admin/dashboard/shuttle workflows, separate timeout browser case,
 PostgreSQL runtime, screen-reader use, full evaluator reproduction and hosting
 eligibility/durability. The selected server-active indicator stays near the end.
+
+## Prioritized Slices 5–8 block — 1 December 2026
+
+The user reviewed Slice 4 and authorized consecutive working increments in
+warehouse API → connected UI → dashboard → administration order, without
+per-slice review pauses. Fresh inspection at **23:27:57 IST** found all three
+repositories clean on `develop`, with no staged changes: parent
+`176911e99f043cc65372654ba200005f39e349d9`, UI
+`642bf568c3d8933bbe05a4a67af43596cf4354c7`, API
+`70d48ab190f0fb59e6ab16d4a96b3b110bf6dbcc`.
+Feature work is bounded by **23:44 IST**, reserving 15 minutes before the
+unchanged 23:59 deadline for verification, documentation and handoff. This
+neither extends the deadline nor resets the uncertain 8–12 total active-hour
+budget. Hosting, staging, committing, pushing and submission remain unauthorized.
+
+### Slice 5 warehouse API evidence
+
+Implemented the existing warehouse/shuttle contract without schema changes.
+A joined snapshot reads locations, pallets and revision in one SQL statement.
+A stock transaction first increments the singleton revision (serializing
+writers), revalidates the presented token/current account and role, then checks
+slot version and pallet identity. It changes one slot and prepares the response
+before releasing the transaction. A1 stays transient; shuttle information does
+not gate operations. A rejected or failed transaction rolls back stock and both
+counters. Details remain in the API README rather than a second contract here.
+
+Checks from `wms-api`, with explicit isolated databases:
+
+- `DJANGO_SECRET_KEY=isolated-stock-tests SQLITE_PATH=:memory: .venv/bin/python manage.py test warehouse --noinput`
+  passed **63 tests**, including 12 stock tests. Cases cover one-query snapshot,
+  strict fields, real-token permissions, post-lock role recheck, successful
+  Load/Unload, stale version/replacement UUID, duplicate identifiers,
+  response-materialization failure rollback, persisted shuttle values and
+  repeat seed after unload without resurrecting fixtures.
+- `.venv/bin/python /private/tmp/wms-slice5-contention.py` used an owned temporary
+  file-backed SQLite database, fresh migrations/seed and simultaneous real-token
+  requests from two connections. Results were **201 and 409 stock_changed**;
+  exactly one pallet was added and revision/slot version each became 1.
+  Temporary data/connections were cleaned up; existing local data was untouched.
+- Isolated `manage.py check`, `makemigrations --check --dry-run` and whitespace
+  checks passed. Independent source review found no material stock blocker.
+  PostgreSQL contention remains unverified; no PostgreSQL service was accessed.
+
+### Slices 6–7 connected UI and dashboard evidence
+
+Implemented the connected map/legend/details, role-aware Load/Unload Radix
+Dialog forms, persisted shuttle page and admin/auditor dashboard. Small React
+contexts/native fetch remain the architecture. Radix Dialog **1.3.1** is the
+only added direct dependency; its exact version/lockfile are recorded in UI.
+The dashboard reuses one coherent stock snapshot and computes the seven
+completed UTC dates with the agreed formula. Samples are labelled illustrative,
+with exact dated table values alongside the chart; no history persistence or
+stock-change log was added.
+
+Consequential UI safeguards: two-second visible reads, last-success/stale
+feedback, writes disabled after a failed or >5-second-old stock read, monotonic
+snapshot revisions and session-generation guards. Pending intent lives above
+page/dialog and retryable session gates. A lost write response triggers refresh
+and comparison of original version/UUID/details; the message distinguishes
+consistent current stock from proof of causation. A new intent requires an
+explicit action; no old request is replayed. Source review corrected lost intent
+on session gating, discarded validation drafts, first-invalid-field focus and
+focus restoration when an Unload removes its opening button. The agreed
+sessionStorage/eight-hour/current-permission contract is unchanged.
+
+Actual checks:
+
+- API suite: **64 passed**, zero failures; the added dashboard test checks role
+  denial, current counts, formula/source/period and UTC midnight rollover.
+- UI `API_BASE_URL=http://127.0.0.1:8000 npm run build` with Node 24.14.1 passed
+  TypeScript and production build. No hosted connection was made.
+- `npm test` against owned temporary local UI/API processes, normal password
+  hashing and a fresh file SQLite database: **16 passed**, zero failed/skipped,
+  **21.4 seconds**. Full JSON was emitted to the configured path and retained
+  locally as ignored `wms-ui/test-results/slices58.json`. A preceding 15-test
+  session/warehouse run passed in 20.8 seconds; no failing run occurred in this block.
+- Five warehouse/dashboard browser tests cover persisted Load/details/Unload,
+  Cancel/Escape, responsive widths 320/768/1024/1440, another authenticated
+  account's API change appearing in the auditor UI within five seconds,
+  unavailable stock-read recovery, a genuinely committed load followed by a
+  dropped response with exactly one write/revision change, and the exact
+  dashboard samples. The same five tests then passed again in **12.1 seconds**
+  against that same changed database, using unique records/current versions
+  and cleanup limited to test-owned pallets. No seed reset was used between runs.
+- Existing 11 real-API session tests still pass: reload validation gate,
+  unchanged expiry, logout/401 cleanup, temporary network/503 retry and obsolete
+  responses, role navigation and keyboard/mobile layout. No page JavaScript
+  errors occurred in the checked paths.
+- `frontend-ui-engineering` guided implementation; the bundled
+  `web-design-guidelines` supported affected-source review. Agent-browser's
+  local accessibility-tree inspection and a warehouse screenshot confirmed
+  labelled controls and non-colour map state. This is not a screen-reader or
+  full accessibility audit. Existing checkout servers/data were preserved by
+  isolated temporary ports, UI copy/cache and database.
+
+### Block outcome, forecast and next handoff
+
+**Slices 5–7 are implemented and checked locally; Slice 8 remains unstarted.**
+At 23:37–23:39 IST, its original 40-minute allowance plus necessary reset/login
+race verification could not fit the 23:44 feature cutoff. No administration
+endpoint or form was partially introduced; the existing pending page remains
+honest. Existing backend current-role checks/token replacement are retained,
+but administrative reset/deactivation/re-enable workflows and their races are
+not implemented or verified.
+
+The remaining original allowances total **200 minutes** (Slice 8: 40; 9–13:
+30+55+10+35+30), plus the existing 30-minute contingency. Incremental verification
+has supplied useful evidence but does not complete integrated delivery/evaluator
+or hosting gates. These are remaining plan allowances, not a reset budget or
+claim that all checks need repeating. The deadline shortfall persists; total
+8–12-hour compliance cannot be established because earlier active effort was
+not measured. Final block effort/closing Git checks are recorded below.
+
+Remaining gaps: administration/reset races, PostgreSQL concurrency, exhaustive
+uncertain-outcome/route/identity-failure combinations, full screen-reader and
+accessibility review, complete standalone evaluator rehearsal, late
+server-active-indicator integration and separately authorized HTTPS hosting,
+restart durability and submission. No hosting/deployment or submission occurred.
+
+Final review removed a fixed seeded-B2 assertion from browser readiness checks;
+permanent A1 structure now establishes map availability. TypeScript and the
+full **16-test suite passed again in 19.4 seconds**, using the same changed test
+database. Its full JSON is the final ignored `slices58.json` report. No assertion
+about a user operation or persistence was weakened. All test runs in this block
+passed; Node's NO_COLOR/FORCE_COLOR warning was non-failing.
+
+Closing review checked staged and unstaged diffs in all three repositories and
+read every new source/test file (ordinary diffs omit untracked files). Assignment
+SHA-256, **69 local Markdown links/anchors**, changed/new-file whitespace and
+self-contained application documents passed. Starting and closing HEAD/index
+hashes match in all repositories; staged diffs remain empty and parent gitlinks
+are unchanged. Only parent PROJECT/execution evidence and intended UI/API
+implementation/tests/docs/dependency files changed. Existing local environment
+files/data and development processes were preserved. Owned temporary API/UI/
+browser processes were stopped and temporary databases removed.
+
+The block ran from **23:27:57 to approximately 23:42 IST**, roughly **14 minutes
+elapsed**, including user/tool/network waits. Active effort was not separately
+metered, so this elapsed interval is an upper bound rather than an invented
+active-time total. Feature work stopped before 23:44, preserving at least the
+requested final 15 minutes before the unchanged deadline. Stop for review here;
+no Slice 8 or later feature, hosting, staging, commit, push or submission action
+was performed.

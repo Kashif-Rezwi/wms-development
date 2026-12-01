@@ -27,12 +27,12 @@ simulation are outside the planned scope.
 
 ## Overall status
 
-Initial setup, Frame, Explore, Design and Plan are reviewed. Execute Slices 1–3
-are reviewed; Slice 4 UI foundation/restored sessions are ready for review.
-Hosting eligibility and persistence gates remain open. Remaining application features
-and deployment have not begun. The public parent coordinates
-the independent public UI/API repositories and is excluded from submission.
-The deadline shortfall and uncertain total active-effort headroom remain explicit.
+Initial setup, Frame, Explore, Design and Plan are reviewed. Execute Slices 1–4
+are reviewed; Slices 5–7 (warehouse API, connected UI and dashboard) are implemented
+and checked locally, ready for review. Slice 8 administration remains unstarted
+because it cannot fit the pre-deadline feature cutoff. Hosting and delivery
+remain incomplete. The public parent coordinates the independent public UI/API
+repositories and is excluded from submission. Deadline/total-effort risks remain.
 
 ## Lifecycle tracker
 
@@ -40,35 +40,35 @@ The deadline shortfall and uncertain total active-effort headroom remain explici
 - [x] Explore — [completed findings and decisions](docs/stages/stage-2-explore.md).
 - [x] Design — [completed decisions and consistency review](docs/stages/stage-3-design.md).
 - [x] Plan — [accepted slices and timing risks](docs/stages/stage-4-plan.md).
-- [ ] Execute — [Slice 4 UI/session results ready for review](docs/stages/stage-5-execute.md#slice-4-ui-foundation-and-restored-sessions).
+- [ ] Execute — [Slices 5–7 results and remaining work](docs/stages/stage-5-execute.md#prioritized-slices-58-block--1-december-2026).
 - [ ] Verify and deliver — not started.
 - [ ] Learn and sustain — not started.
 
 ## Current status and active setup
 
-**Current task:** review Slice 4 login, restored sessions, API client and
-responsive role-aware navigation. Build, 11 real-API browser tests and a
-controlled-expiry browser check passed. Later feature pages remain pending.
+**Current task:** review the verified Slices 5–7 increment: warehouse snapshots,
+transactional Load/Unload, map/details/dialogs, shuttle and live/sample dashboard.
+64 backend and 16 real-API browser tests passed; five warehouse/dashboard tests
+also passed again against the same changed test database.
 
-**Blockers:** the planned work exceeds the remaining submission window;
-prior active effort is unmeasured, so fit within the 8–12-hour total cannot
-be confirmed. See [timing and shortfall](docs/stages/stage-4-plan.md#budget-and-deadline-feasibility).
-Render eligibility, capacity, quota headroom and existing database expiry
-remain unverified; actual new-database expiry and hosted durability require
-separately authorized creation/deployment and checks.
+**Blockers:** administration and later delivery work cannot fit the remaining
+window before the unchanged 1 December 23:59 IST deadline. Earlier active effort
+is unmeasured, so fit within 8–12 total active hours cannot be confirmed.
+Render eligibility, free capacity/quota/expiry, authorized deployment and hosted
+persistence remain unverified. See the
+[block forecast and gaps](docs/stages/stage-5-execute.md#block-outcome-forecast-and-next-handoff).
 
-**Next action:** review Slice 4 and the
-[remaining forecast](docs/stages/stage-5-execute.md#slice-4-effort-git-state-and-next-handoff),
-then consider Slice 5 warehouse API/integrity under separate scope.
-Hosting verification is still pending and independent. No later-slice work,
-hosting changes, provisioning, deployment, staging, commits, pushes or submission
-are authorized by this slice.
+**Next action:** review the Slices 5–7 diff and evidence. Administration (Slice 8)
+is the next feature if separately resumed with an explicit timing decision;
+no deadline extension is assumed. Remaining original allowances total 200 minutes
+plus the existing 30-minute contingency; hosting and delivery require separate
+authorization. Stop this execution block after verification and handoff.
 
-**Review state:** all three repositories started clean. UI foundation/tests/docs
-and parent progress/evidence plus the stale disclosure-note correction are
-unstaged. API tracked files, assignment, completed stages, HEADs/indexes and
-submodule pins are preserved; separately appearing ignored local env/data and
-existing development processes are left untouched.
+**Review state:** all repositories started clean on `develop`; parent progress/
+evidence and UI/API implementation/tests/docs are unstaged. No staged changes,
+HEADs, indexes or parent submodule pins were changed. Assignment and existing
+local environments/data/development processes were preserved. No hosting,
+staging, commits, pushes or submission occurred.
 
 ## Documents
 
@@ -86,5 +86,6 @@ existing development processes are left untouched.
 - [Stage 4 Plan](docs/stages/stage-4-plan.md) — ordered slices, dependencies,
   time allowances, acceptance/learning checks and feasibility risks.
 - [Stage 5 Execute](docs/stages/stage-5-execute.md) — foundation, hosting
-  proposal, authentication and UI/session evidence, effort and handoffs.
+  proposal, authentication, UI/session and warehouse/dashboard evidence, effort
+  and handoffs.
 - [README.md](README.md) — repository links and checkout instructions.
