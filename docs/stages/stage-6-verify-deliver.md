@@ -22,7 +22,8 @@ before a main push can trigger deployment.
 prepare local factual corrections only, without release actions. The subsequent
 owner request now authorizes local documentation commits on develop. Pushing,
 main promotion and redeployment remain separate; assessment submission is closed.
-The latest scope and remaining project work are recorded in the handoff below.
+The latest technical closure and owner-review scope are recorded in the final
+handoff below; earlier authorization descriptions are historical.
 
 The **1 December 2026, 23:59 IST** deadline has passed. No extension is assumed.
 Earlier active effort remains unmeasured; this release work does not reset the
@@ -56,16 +57,15 @@ precise active effort or passive provider waits.
   preservation and ordinary SQLite restart persistence passed. Evaluator URL,
   HOST/PORT and full noninteractive JSON-reporter contracts are present. Hosted
   URLs, checks and limits now match actual deployment evidence.
-- **13, hosting/delivery — partial:** initial reviewed candidates are published
-  and deployed successfully through the existing resources. Hosted readiness,
-  role access, HTTPS/CORS/SPA and managed-data restart checks pass. Final public
-  revisions/package are verified below. The later hosted run has 23 passes,
-  no failures and one deliberate skip; earlier failures remain disclosed. Quota
-  headroom is observed and the owner confirms card-free hosting. Project
-  documentation publication/package refresh remain open. Assessment submission
-  is closed after the missed deadline and is excluded from continued work.
+- **13, hosting/delivery — technically complete for the independent project:**
+  hosting/persistence and exact-runtime verification are supported below. Reviewed
+  application documentation is now published on develop and pinned in published
+  parent develop; the project package is refreshed in the final handoff.
+  Main/deployments are preserved. Earlier failures and the intentional hosted
+  skip remain disclosed. Assessment submission is closed after the missed
+  deadline and was not performed; this is not a claim of assessment delivery.
 
-The current source was compared with the standalone rehearsal input manifest:
+The initially deployed source was compared with the standalone rehearsal input manifest:
 **43 API files and 31 UI files**. Only API README, UI README and UI AI_USAGE
 changed afterward, for factual release documentation. All runtime, configuration
 and test inputs still match the passing rehearsal. This supports the current
@@ -306,7 +306,8 @@ in this checkout and were not verified. The owner has since confirmed assessment
 submission is closed after the missed deadline. These fields remain historical
 preparation evidence; no form submission or coordinator contact is planned.
 
-Local documentation corrections remove stale deployment claims in UI DESIGN/API
+**Pre-publication snapshot (historical):** local documentation corrections
+remove stale deployment claims in UI DESIGN/API
 README, map the retained report precisely in UI README/AI_USAGE and record the
 new results/quota limits. These edits are **unpublished**, separate from the
 published source ZIP entries and deployed SHAs. The refreshed review package
@@ -331,7 +332,7 @@ New full report SHA-256:
 targeted report:
 `5842c3c18acbf82f4ccd63cf303e7f981de4afb20ee10c79d82cb33d0c8c71d1`.
 
-## Remaining project handoff
+## Project handoff before publication (historical)
 
 1. Publish the reviewed application documentation on develop when separately
    authorized; then update/commit the parent gitlinks and publish parent develop.
@@ -353,9 +354,9 @@ Current documentation checks pass **83 local Markdown links/anchors**, assignmen
 integrity, staged/unstaged/new-file whitespace and application independence.
 The final deployment and managed-data restart persistence are verified; current
 quota headroom and a later hosted pass are evidenced above, and the owner
-confirms card-free hosting. Publication/package refresh and future availability
-remain project work; assessment submission is closed. The
-overall Execute/delivery phase is not marked complete while these gates remain.
+confirms card-free hosting. Publication/package refresh were still pending at this earlier checkpoint;
+future availability is sustainment work. The final handoff below supersedes this
+open project state without claiming assessment delivery.
 
 The observed release-work window is **11:47:22–12:42:13 IST on 2 December** at
 this check, about 55 minutes elapsed including provider/browser/authentication
@@ -388,6 +389,8 @@ occurred. Slice 13 remains partial for the owner/release gates above.
 
 
 ## Local documentation commit handoff
+
+**Historical commit-only checkpoint; publication is confirmed in the final handoff below.**
 
 The owner confirms hosting is card-free and that the assessment cannot be
 submitted after the deadline. Continued work is independent project completion,
@@ -422,3 +425,87 @@ revisions. The local artifact with hash `545b9e0985b11ff52632c5a20dc15370e780bdf
 is preserved as the earlier verification snapshot, not a package of these new
 commits. No release or submission action was taken. Commit preparation/checks
 were observed at 2026-12-02 08:11:49 UTC; this is a checkpoint, not an active-effort measurement.
+
+
+## Technical completion and publication handoff
+
+**Verdict: Stage 6 technical work and Slice 13's independent-project handoff are
+complete.** Required implementation, standalone reproducibility, local/hosted
+verification, persistence proof, accurate application documentation and source/
+evidence provenance are supported. The owner confirms card-free hosting and has
+closed assessment submission after the missed deadline. That cancelled delivery
+path is recorded as **closed, not submitted**, never completed assessment delivery,
+an extension or acceptance. Future availability and learning belong to Stage 7.
+
+Read-only publication checks on **2 December 2026** confirmed:
+
+- API develop **`f76b41f6a69262d39678da36779b6b89e1859ba4`** and UI develop
+  **`547446148aafbb0a491a79704ad7f8286934d845`** match their remote develop refs.
+  Anonymous commit/archive access returns **200** and all **43 API / 31 UI**
+  archive files match those exact published commits.
+- Parent develop **`88b5c42832021b06dee180cb74d4ef0b698cf321`** also matches its
+  remote and already pins those child commits. There is no outstanding child
+  publication or parent gitlink correction. This new parent closure note is
+  unstaged for owner review; no commit or push was performed in this task.
+- Main remains parent **`ccf71fe478afb9a68ad3f25729f78244a9b3ed45`**, API
+  **`359822fbfb6f2d54af76d08217c19dc9e9e1283f`**, UI
+  **`d5ad1a130c55ee2309335983f935e64caad91f91`**. Render still reports the same
+  API/UI main SHAs live on the same deployment IDs, with main auto-deploy
+  settings unchanged. HTTPS `/health/`, `/ready/` and UI `/login` return **200**.
+  No logins, writes, seed/reset, restart, deployment or stock/account inspection
+  or mutation was needed for these closure probes.
+- Develop differs from deployed main only in API README and UI README/DESIGN/
+  AI_USAGE. All **42 API / 28 UI** runtime/config/test files match the accepted
+  rehearsal. Thus the recorded **82 backend** SQLite/isolated PostgreSQL results
+  and **24/24 local Chromium twice** remain applicable. These suites were **not
+  rerun** for documentation-only publication. The earlier hosted failures and
+  missing first report remain intact; the latest hosted result remains **23
+  passed, 0 failed, 1 intentional skip**, 185.236s with a **90-second allowance**,
+  one worker/no retries. Targeted **3/3** is separate evidence. Default hosted
+  25-second timing, unproven transport cause, screen-reader/exhaustive coverage
+  and optional indicator deferral remain disclosed limitations, not erased gaps.
+
+The independent-project package is
+`/private/tmp/wms-review-20261201-oxmztltd/wms-project-handoff.zip`, SHA-256
+**`e1aadce3c621a7efc3164465b2d31a7f21e6f16eae3c77ee808c66e881d7e340`**.
+It contains the exact published develop sources, separate deployed-main SHAs,
+source/artifact hashes, retained full JSON and an evidence ledger, recent
+read-only closure observations, and a project handoff. Documentation is now
+published source, not a proposed patch. No active submission draft or pending
+assessment gate is included; historical packages/drafts stay preserved unchanged.
+ZIP integrity, every source/artifact hash, runtime correspondence, secret exclusion
+and parent/environment/database exclusion pass. No application document or code
+was changed for this handoff. Parent-only whitespace, local links/anchors,
+assignment integrity and staged/unstaged diff checks pass: **83 local Markdown
+links/anchors**, unchanged assignment hash, no staged changes, only PROJECT.md
+and this stage record modified. All HEAD/main refs, indexes, gitlinks and clean
+application trees remain unchanged; both diffs were reviewed.
+
+The observed closure window is **13:47:09–13:51:46 IST on 2 December**
+(08:17:09–08:21:46 UTC), **4 minutes 37 seconds elapsed** including network/
+provider waits; final handoff checks are additional. This is not a precise
+active-effort total. Earlier effort remains unmeasured, the 8–12 total active-hour target is not reset,
+and no deadline extension is assumed. Technical closure does not certify budget
+compliance, continuous future uptime or assessment acceptance.
+
+## Proposed Stage 7 agenda
+
+Keep the first walkthrough brief, using the existing source and evidence:
+
+1. **One pallet's request path:** follow Load/Unload from dialog validation through
+   permissions, transaction/UUID/version checks and refreshed state. Explain the
+   model → migration → database relationship and why an uncertain response requires
+   refresh before a new intent.
+2. **One restored session:** trace sessionStorage → `/me/` → current permissions,
+   absolute eight-hour expiry, logout/revocation and temporary-failure recovery.
+   Connect stale-response guards and admin reset/role races to the focused tests.
+3. **One evidence/operations handoff:** distinguish local 82/24 evidence from the
+   hosted 23/one-skip run and historical failures; locate repeatable setup/tests
+   and explain PostgreSQL durability versus readiness, sleep, quotas and expiry.
+   If retaining the independent demo, choose an owner-led availability review and
+   recovery plan without adding services, purchases or automatic work now.
+
+Use the existing 1–3-minute learning checkpoints, not quizzes or a new effort
+budget. Stage 7 is only proposed; no learning completion, sustainment period or
+optional indicator integration is claimed. The next action is owner review of
+this technical closure, then selecting the first walkthrough.
