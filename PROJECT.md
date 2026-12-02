@@ -36,7 +36,9 @@ remain disclosed. The optional indicator stays deferred.
 
 **Assessment submission is closed after the missed deadline and was not
 performed.** Technical completion is independent project completion, not
-assessment delivery, an extension or acceptance. Stage 7 is proposed, not started.
+assessment delivery, an extension or acceptance. Stage 7 has covered the
+Load/Unload and restored-session explanations; independent understanding and
+future availability remain unverified.
 
 ## Lifecycle tracker
 
@@ -46,37 +48,36 @@ assessment delivery, an extension or acceptance. Stage 7 is proposed, not starte
 - [x] Plan — [accepted slices and timing risks](docs/stages/stage-4-plan.md).
 - [x] Execute — [required implementation and local checks complete](docs/stages/stage-5-execute.md#post-review-execute-gap-closure--2-december-2026); optional indicator deferred.
 - [x] Verify and deliver — [technical verification and project handoff complete](docs/stages/stage-6-verify-deliver.md#technical-completion-and-publication-handoff); assessment submission closed, not performed.
-- [ ] Learn and sustain — [brief agenda proposed](docs/stages/stage-6-verify-deliver.md#proposed-stage-7-agenda); not started.
+- [ ] Learn and sustain — [source walkthroughs and manual sustainment outline](docs/stages/stage-7-learn-sustain.md); in progress, stopped for discussion after walkthrough 2.
 
 ## Current status and active setup
 
-**Current task:** review the Stage 6 technical closure, published-develop
-provenance and refreshed independent-project package. Child documentation
-publication and parent gitlinks are confirmed; no further implementation blocker
-is identified. Local evidence remains 82 backend tests on SQLite/isolated
-PostgreSQL and two 24/24 Chromium runs. Hosted evidence retains the earlier
-21-pass/2-failure/1-skip report, targeted 3/3 and latest full 23-pass/0-failure/
-1-intentional-skip run with a 90-second allowance and no retries.
+**Current task:** Stage 7 walkthrough 2: clarify HTTP 400 wording, then trace
+restored sessions, current permissions, fixed expiry, revocation and delayed
+responses through the actual UI/API and focused test source. Notes are prepared
+for discussion; verification/operations walkthrough 3 has not begun.
 
-**Blockers:** none to technical closure. Historical transport resets remain
-unexplained, default hosted test timing is limited and future availability is
-not guaranteed. The owner confirms card-free hosting; quota headroom is supported
-by the recorded snapshot. Assessment submission is closed. Earlier active effort
-is unmeasured; total 8–12-hour compliance cannot be confirmed.
+**Blockers:** none to source reading. Independent understanding/navigation has
+not yet been observed; discussion points are recorded without claiming mastery.
+Historical transport/timing limits and future availability remain as disclosed
+in Stage 6. Assessment submission is closed. Earlier active effort is unmeasured;
+total 8–12-hour compliance cannot be confirmed or reset by learning work.
 
-**Next action:** review this parent documentation update and project handoff,
-then choose a short Stage 7 code walkthrough. Learning and future sustainment
-are not marked complete. Keep the optional indicator deferred; main promotion,
-deployment changes and assessment submission are outside this handoff.
+**Next action:** discuss restored sessions and revocation, recording actual
+questions/corrections before walkthrough 3. Do not advance further in this
+handoff. Learning and sustainment remain incomplete; the optional indicator
+stays deferred and no provider action is planned here.
 
 **Review state:** parent/API/UI are on develop; published revisions and exact
 main/deployment boundaries are recorded in the
 [Stage 6 handoff](docs/stages/stage-6-verify-deliver.md#technical-completion-and-publication-handoff).
-Only PROJECT.md and the Stage 6 record are changed locally, unstaged for review.
-Application trees, gitlinks, all HEADs/indexes, main refs and assignment are
-unchanged by this task. The refreshed package contains the published child
-develop source and preserved evidence. No runtime suite was rerun for these
-parent-only edits; read-only live health/readiness/login checks passed.
+Stage 6 closure is reviewed/published. Existing unstaged PROJECT.md and untracked
+Stage 7 notes are extended for walkthrough 2, remaining unstaged for review.
+Application trees,
+gitlinks, all HEADs/indexes, main refs and assignment remain unchanged.
+Documentation/source-reference checks passed (121 local links/anchors,
+assignment integrity, whitespace and unchanged application state). No tests
+or live service checks were run for this learning-only work.
 
 ## Documents
 
@@ -98,4 +99,6 @@ parent-only edits; read-only live health/readiness/login checks passed.
   and handoffs.
 - [Stage 6 Verify and deliver](docs/stages/stage-6-verify-deliver.md) — independent
   slice acceptance review, existing Render preflight and release evidence/gaps.
+- [Stage 7 Learn and sustain](docs/stages/stage-7-learn-sustain.md) — Load/Unload
+  and session/access walkthroughs, discussion boundary and manual demo recovery.
 - [README.md](README.md) — repository links and checkout instructions.
