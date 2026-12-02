@@ -30,15 +30,15 @@ simulation are outside the planned scope.
 Frame, Explore, Design, Plan, required Execute work and Stage 6 technical
 verification/project handoff are complete. Reviewed UI/API documentation is
 published on develop, and parent develop already pins those child revisions.
-Main and the live Render deployments retain the verified runtime; develop adds
-only documentation corrections. Historical failures/skips and provider limits
+The last verified Render deployments use the main runtime; application develop
+adds only documentation corrections. Historical failures/skips and provider limits
 remain disclosed. The optional indicator stays deferred.
 
 **Assessment submission is closed after the missed deadline and was not
 performed.** Technical completion is independent project completion, not
-assessment delivery, an extension or acceptance. Stage 7 has covered the
-Load/Unload and restored-session explanations; independent understanding and
-future availability remain unverified.
+assessment delivery, an extension or acceptance. All three Stage 7 walkthrough
+explanations and the manual sustainment/recovery plan are prepared for final
+review; independent understanding and future availability remain unverified.
 
 ## Lifecycle tracker
 
@@ -48,36 +48,38 @@ future availability remain unverified.
 - [x] Plan — [accepted slices and timing risks](docs/stages/stage-4-plan.md).
 - [x] Execute — [required implementation and local checks complete](docs/stages/stage-5-execute.md#post-review-execute-gap-closure--2-december-2026); optional indicator deferred.
 - [x] Verify and deliver — [technical verification and project handoff complete](docs/stages/stage-6-verify-deliver.md#technical-completion-and-publication-handoff); assessment submission closed, not performed.
-- [ ] Learn and sustain — [source walkthroughs and manual sustainment outline](docs/stages/stage-7-learn-sustain.md); in progress, stopped for discussion after walkthrough 2.
+- [ ] Learn and sustain — [three walkthroughs and manual sustainment plan](docs/stages/stage-7-learn-sustain.md#final-stage-7-review-handoff); learning documentation prepared, final review/ownership and future sustainment open.
 
 ## Current status and active setup
 
-**Current task:** Stage 7 walkthrough 2: clarify HTTP 400 wording, then trace
-restored sessions, current permissions, fixed expiry, revocation and delayed
-responses through the actual UI/API and focused test source. Notes are prepared
-for discussion; verification/operations walkthrough 3 has not begun.
+**Current task:** final Stage 7 review of verification/operations explanations,
+source/evidence correspondence, one hypothetical data-loss investigation and
+the owner-led manual check/recovery schedule. Walkthroughs 1–2 are preserved;
+all three explanations are prepared without claiming independent mastery.
 
-**Blockers:** none to source reading. Independent understanding/navigation has
-not yet been observed; discussion points are recorded without claiming mastery.
-Historical transport/timing limits and future availability remain as disclosed
-in Stage 6. Assessment submission is closed. Earlier active effort is unmeasured;
-total 8–12-hour compliance cannot be confirmed or reset by learning work.
+**Blockers:** none to documentation preparation. Independent understanding and
+navigation remain unverified; no managed-data backup/restore rehearsal or future
+uptime is established. Historical transport/timing limits and dated quota/expiry
+observations remain disclosed in Stage 6. Assessment submission is closed.
+Earlier active effort is unmeasured; total 8–12-hour compliance is not confirmed
+or reset by learning work.
 
-**Next action:** discuss restored sessions and revocation, recording actual
-questions/corrections before walkthrough 3. Do not advance further in this
-handoff. Learning and sustainment remain incomplete; the optional indicator
-stays deferred and no provider action is planned here.
+**Next action:** final Stage 7 review: record actual questions/corrections and
+choose whether/how long to retain the demo. Manual monitoring, backup choices
+and an isolated recovery rehearsal are future owner actions requiring appropriate
+authorization, not work performed here. The optional indicator stays deferred.
 
 **Review state:** parent/API/UI are on develop; published revisions and exact
 main/deployment boundaries are recorded in the
 [Stage 6 handoff](docs/stages/stage-6-verify-deliver.md#technical-completion-and-publication-handoff).
-Stage 6 closure is reviewed/published. Existing unstaged PROJECT.md and untracked
-Stage 7 notes are extended for walkthrough 2, remaining unstaged for review.
-Application trees,
-gitlinks, all HEADs/indexes, main refs and assignment remain unchanged.
-Documentation/source-reference checks passed (121 local links/anchors,
-assignment integrity, whitespace and unchanged application state). No tests
-or live service checks were run for this learning-only work.
+Stage 6 closure is reviewed; walkthroughs 1–2 were committed before this task.
+The parent began clean at the recorded source checkpoint. Only PROJECT.md and the existing
+Stage 7 document change here, unstaged for review. Application trees, gitlinks,
+all HEADs/indexes, main refs and assignment remain unchanged. Existing package
+source/report data were read locally; no tests, installs, live service checks,
+backup/restore, automation or release/submission actions were performed.
+Documentation checks passed: 134 local links/anchors, whitespace, assignment
+integrity and unchanged application state; prior walkthrough text is preserved.
 
 ## Documents
 
@@ -99,6 +101,6 @@ or live service checks were run for this learning-only work.
   and handoffs.
 - [Stage 6 Verify and deliver](docs/stages/stage-6-verify-deliver.md) — independent
   slice acceptance review, existing Render preflight and release evidence/gaps.
-- [Stage 7 Learn and sustain](docs/stages/stage-7-learn-sustain.md) — Load/Unload
-  and session/access walkthroughs, discussion boundary and manual demo recovery.
+- [Stage 7 Learn and sustain](docs/stages/stage-7-learn-sustain.md) — three
+  walkthroughs, evidence limitations, manual sustainment/recovery and review handoff.
 - [README.md](README.md) — repository links and checkout instructions.

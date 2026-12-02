@@ -2,9 +2,9 @@
 
 Learning notes for the independent project; assessment submission is closed and
 was not performed. [PROJECT.md](../../PROJECT.md) is the sole progress tracker.
-Assume strong frontend knowledge and basic Python/Django. Walkthroughs 1 and 2
-are source reading and paper examples, not live operations or test runs.
-Verification/operations walkthrough 3 has not begun.
+Assume strong frontend knowledge and basic Python/Django. All three walkthrough
+explanations are prepared from source and retained evidence; they are not live
+operations or new test runs. Independent understanding and sustainment remain open.
 
 Use the existing [stock contract](../../wms-api/README.md#warehouse-and-shuttle-contracts),
 [integrity design](../../wms-ui/DESIGN.md#stock-integrity-conflicts-and-uncertain-outcomes)
@@ -184,6 +184,108 @@ Explanation checkpoint: current database access and frontend generation guards
 protect different boundaries; a successful new login replaces the server token,
 while generation checks stop older browser work affecting its UI.
 
+## Walkthrough 3: verification and operations
+
+### What the results establish
+
+The [Stage 6 record](stage-6-verify-deliver.md#technical-completion-and-publication-handoff)
+and its project-package manifest/evidence ledger own exact revisions, report
+hashes, timings and historical failures. Reading the retained JSON confirms:
+
+- **82 backend tests:** database/API assertions cover seed, access, validation,
+  transactions and races; the suite also includes pure production-configuration
+  checks. [The runner](../../wms-api/warehouse/tests/runner.py) gives SQLite tests
+  an owned temporary file, so separate connections can compete. Some cases use
+  controlled time/errors and faster test password hashing. The same suite passed
+  on isolated TLS PostgreSQL **15.14**, not Render's **18**. These results do not
+  exercise browser rendering, provider networking or every possible race.
+- **Local 24/24 twice:** full Chromium reports have zero skips/failures/flaky
+  results. Fresh independent setup and a repeat against the same changed database
+  exercise actual UI/API integration, normal hashing, recovery, responsive/keyboard
+  assertions and cleanup. Injected failures test defined recovery paths; this is
+  not exhaustive browser/screen-reader coverage or a hosted performance result.
+- **Hosted 23 passed/one skipped:** the skipped
+  [self-reset test](../../wms-ui/tests/self-reset.spec.ts) requires a separate
+  disposable admin; [its fixture creator](../../wms-api/warehouse/tests/create_self_reset_fixture.py)
+  refuses production. Both local runs supplied it. Other-account reset was still
+  exercised in the hosted admin lifecycle. The hosted run used
+  `npm test -- --timeout=90000`, one worker/no retries; default
+  [Playwright configuration](../../wms-ui/playwright.config.ts) remains 25 seconds.
+  A 33.1-second admin flow explains an allowance failure, not all historical
+  transport resets. Earlier retained 21/2/1 failures and the lost first JSON stay
+  disclosed. A later pass does not identify their cause or guarantee reliability.
+
+Explanation checkpoint: a passing report establishes its assertions for its
+source, data and environment; repeating it strengthens repeatability evidence,
+not proof that every behavior or future deployment is correct.
+
+### Independent setup and source provenance
+
+Use the application-root [API setup](../../wms-api/README.md#local-setup-and-focused-checks)
+and [UI setup/testing](../../wms-ui/README.md#focused-browser-verification), not
+parent files. Recorded runtimes are Python 3.13.7 and Node 24.14.1. Prepare a
+private local environment, explicitly selected disposable SQLite file, all six
+EVAL values and matching API URL/CORS; API `.env` needs explicit export. API
+migrate → seed → runserver and UI npm install → start are the existing sequence;
+the evaluator starts both servers, not Playwright. Commands are described only,
+not run in this walkthrough. After that setup, the existing commands include:
+
+```sh
+# API root, local environment only; runner selects its disposable SQLite test file.
+DJANGO_SECRET_KEY=local-test-only SQLITE_PATH=:memory: python manage.py test warehouse --noinput
+# UI root, isolated local UI/API and matching credentials already configured.
+npm test
+```
+
+`UI_BASE_URL`/`BASE_URL` selects the test browser target; API aliases select the
+frontend API, embedded by [Vite at build time](../../wms-ui/vite.config.ts).
+Preserve full JSON via `PLAYWRIGHT_JSON_OUTPUT_FILE` outside Playwright's cleaned
+output directory. Normal test work uses isolated local data: the suite performs
+mutations/logins even when its cleanup succeeds. Do not casually aim it at the demo.
+
+The published develop SHAs in Stage 6 match all **43 API / 31 UI** packaged files.
+Compared with last-verified deployed main, only API README and UI README/DESIGN/
+AI_USAGE differ. Runtime/config/test content therefore retains the earlier
+evidence; documentation publication did not deploy new behavior. A future runtime,
+dependency, migration or configuration change needs appropriate new evidence.
+Local refs/source correspondence were read here; remote/deployed freshness was
+not checked. The package is source and reports, not a live database backup.
+
+### Persistence, probes and one hypothetical failure
+
+[database.py](../../wms-api/config/database.py) requires PostgreSQL in production
+and rejects any SQLITE_PATH override. Managed data lives outside the web service's
+ephemeral filesystem. Earlier ordinary restart and redeployment checks preserved
+observed stock/account state and the same token; that is evidence for those events,
+not a backup, restore drill or protection from deletion/expiry.
+
+[views.py](../../wms-api/warehouse/views.py) separates process-only `/health/`
+from `/ready/`: the latter checks reachable initialized data, 25 locations and a
+shuttle. It does not verify expected pallet UUIDs, every account or backup quality.
+[verify_production.py](../../wms-api/scripts/verify_production.py) deliberately
+uses an unavailable local DB address to check health 200/readiness 503; that smoke
+proof is separate from managed-PostgreSQL persistence.
+
+The recorded Free Render limitations include sleep/wake delays that can exceed
+the client's 12-second timeout, shared workspace hours/bandwidth/build usage and
+database expiry. Stage 6's Billing totals and **31 December 2026, 18:24:01 UTC**
+expiry are dated observations, not today's headroom, a renewed expiry or future
+uptime proof. Durable storage across a web restart does not mean indefinite data
+retention. No managed-database backup or restore rehearsal is established by the
+existing evidence; no recovery-time or zero-data-loss guarantee is supported.
+
+**Hypothetical:** after a deployment, readiness is 200 but non-demo pallets are
+missing. Before another stock/seed operation, record symptoms/source revision and
+check the browser's actual API origin, then the API's database identity against
+the known configuration, privately. Production rejects SQLite but can still be
+pointed at the wrong PostgreSQL database. Read [build.sh](../../wms-api/scripts/build.sh)
+and its migration/seed logs: a fresh database can receive synthetic data and pass
+readiness. [start.sh](../../wms-api/scripts/start.sh) only starts Gunicorn; it does
+not restore data. Compare known non-demo identifiers and backup provenance, not
+just counts. An authorized isolated restore must prove the candidate backup before
+any production switch; absent a usable backup, disclose unrecoverable data rather
+than call seeding a restore. This failure has not been observed or reproduced.
+
 ## Understanding and discussion boundary
 
 The explanation is prepared; independent navigation/debugging by the owner has
@@ -193,29 +295,66 @@ misunderstandings. The HTTP 400 wording is clarified as requested. Walkthrough 2
 adds stored-token versus validated identity, fixed expiry, role change versus
 revocation, self-reset uncertainty and generation guards for discussion; no
 independent understanding has been demonstrated or diagnosed as missing.
-Record actual questions/corrections after discussion. No mastery is claimed and
-no quiz is assigned; walkthrough 3 remains for later.
+Walkthrough 3 adds evidence scope, source/deployment provenance, readiness versus
+retention and isolated recovery planning. No owner question beyond the clarified
+HTTP 400 wording has been recorded. Remaining discussion topics are listed in
+the final handoff; they are not diagnosed misunderstandings or quizzes.
 
-## Owner-led demo sustainment and recovery outline
+## Owner-led demo sustainment and recovery plan
 
 This is a proposed manual plan; no automation or provider action is created.
 
-1. When retaining/using the independent demo, manually check HTTPS login, API
-   health then readiness; record date/deployed SHA and provider warnings. Consult
-   [hosting limits](../../wms-api/README.md#hosted-verification-and-remaining-release-gates)
-   and Stage 6's dated quota/expiry observations. Verify the actual provider
-   expiry before relying on the recorded **31 December 2026, 18:24:01 UTC** date.
-2. On failure, distinguish UI routing, cold start and database readiness. Wait/
-   retry reads as documented; inspect status and redacted logs. Refresh before
-   another uncertain stock write. Do not reset/reseed to force a green probe.
-3. Before expiry/destructive recovery, review backup/export options, privately
-   preserve data/source/configuration provenance and verify restoration only in
-   an explicitly isolated database. Seed cannot recover non-demo data. Without
-   a usable backup, disclose data loss. Hosting changes/restores/fresh synthetic
-   setup need separate authorization; none happens here.
-4. Record real outages/recovery here and coordination in PROJECT.md. Future
-   availability is not proven; no automation, coordinator contact, purchase or
-   assessment delivery is planned. Sustainment remains open.
+1. **Before each planned demo/use, and daily only while choosing to maintain
+   public availability:** manually check HTTPS UI/login, health then readiness,
+   actual API origin and a read-only stock view. Note date, full deployed SHAs and
+   provider warnings. This is observation, not keepalive or an uptime guarantee.
+2. **Weekly while retaining the demo, and immediately on a provider warning:**
+   inspect workspace Billing usage and actual database expiry/status. Other
+   services share the quota pool. Follow existing
+   [hosting limits](../../wms-api/README.md#hosted-verification-and-remaining-release-gates);
+   record current values instead of carrying forward Stage 6's old headroom.
+   A warning/suspension triggers owner review, not an automatic paid upgrade.
+3. **Before destructive/configuration/schema work and at least seven days before
+   the then-current expiry:** decide retention/end date and verify supported
+   backup/export options. The recorded expiry suggests **24 December**, with
+   another decision check **30 December**, if unchanged. Privately retain a usable
+   data export plus timestamp, source/migration/database-version provenance and
+   known-record checks; keep connection secrets separate. Source ZIP/seed is not
+   that backup. Review backup frequency against changes the owner is willing to
+   lose; no backup is created or assumed to exist now.
+4. **On any failure:** preserve symptoms/timestamps and inspect redacted logs.
+   Cold start calls for waiting/retrying reads; health 200/readiness 503 points
+   toward DB/initialization; ready 200 with wrong data needs the identity checks
+   above. Refresh before any uncertain write. Do not reset/reseed or blindly
+   redeploy to force a green probe. If service cannot be retained free, record
+   degraded/unavailable status and preserve reproducible source/evidence.
+5. **Before any recovery promotion:** separately authorize and restore only to
+   an isolated compatible database first, checking source/schema, expected data,
+   access and representative operations on that copy. Decide whether the backup's
+   age/data loss is acceptable. Only a reviewed recovery plan may change hosted
+   configuration; retain the prior evidence/data where available. No usable backup
+   means exact non-demo recovery is unproven, not solved by synthetic seeding.
+6. **After a separately authorized change/recovery:** check exact deployment,
+   readiness, UI/API connection and preserved data against the approved baseline;
+   record actual results here and coordination in PROJECT.md. No automation,
+   coordinator contact, purchase or assessment submission is part of this plan.
+
+## Final Stage 7 review handoff
+
+- **Prepared:** all three source/evidence walkthroughs, focused debugging routes,
+  the HTTP 400 clarification and manual sustainment/recovery schedule. Earlier
+  failures, missing-report history and intentional skip remain disclosed.
+- **Understanding still unverified:** independent navigation, explaining which
+  source a report covers, deciding the right checks after a change, and diagnosing
+  cold start versus wrong/unavailable data. These are discussion topics; no quiz
+  or mastery claim is made. Record actual owner questions/corrections on review.
+- **Future owner actions:** choose whether/how long to retain the demo; perform
+  the conditional manual checks; select private backup method/location, acceptable
+  data-loss window and a separately authorized isolated restore rehearsal. None
+  has happened through this learning task. No future uptime or recovery guarantee
+  is claimed. The lifecycle remains open for review/ownership and sustainment.
+- **Closed:** assessment submission remains closed and not submitted. Optional
+  indicator integration stays deferred; no new feature or release work is started.
 
 ## Source and check record
 
@@ -244,3 +383,20 @@ assignment integrity, whitespace and application-document independence. Reviewed
 staged/unstaged diffs and the full untracked notes; only the two existing parent
 learning/status files are changed. Application trees, all HEADs/main refs,
 indexes and gitlinks are preserved. No tests or live service requests ran.
+
+
+**Walkthrough 3 review:** parent began clean at
+`892840388359ec81251f4dda431f27cc8c3035fe`; application HEADs remain the same
+published develop revisions recorded above. Read the retained full JSON, backend
+PostgreSQL log, standalone/persistence records and project-package manifest locally;
+all 43 API/31 UI current files match that package. Its hash and all application
+content remain unchanged. The source/reading checkpoint was **15:04:07 IST on
+2 December 2026**, and the review checkpoint **15:15:09 IST**, 11 minutes 2 seconds
+elapsed between these records; earlier reading/final checks are additional, not
+precisely measured active effort or a budget reset. Walkthroughs 1–2 were preserved
+verbatim. Only PROJECT.md and this existing document change, unstaged. Checked
+**134 local Markdown links/anchors**, whitespace, assignment integrity, both
+diffs, unchanged HEADs/main refs/indexes/gitlinks and clean application trees.
+No tests, installs, live checks, backups/restores, automation or release actions
+were performed. This is the final learning-documentation handoff for owner review;
+independent mastery and future sustainment are not marked complete.
