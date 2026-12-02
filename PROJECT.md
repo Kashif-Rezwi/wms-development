@@ -36,9 +36,11 @@ remain disclosed. The optional indicator stays deferred.
 
 **Assessment submission is closed after the missed deadline and was not
 performed.** Technical completion is independent project completion, not
-assessment delivery, an extension or acceptance. All three Stage 7 walkthrough
-explanations and the manual sustainment/recovery plan are prepared for final
-review; independent understanding and future availability remain unverified.
+assessment delivery, an extension or acceptance. Implementation, technical
+verification and reviewed learning documentation are complete; **active project
+work is closed** at the owner's request. The sole main assignment chat snapshot
+is archived with marked privacy redactions. Independent mastery and future
+availability are not certified; optional maintenance remains owner-led follow-up.
 
 ## Lifecycle tracker
 
@@ -48,38 +50,37 @@ review; independent understanding and future availability remain unverified.
 - [x] Plan — [accepted slices and timing risks](docs/stages/stage-4-plan.md).
 - [x] Execute — [required implementation and local checks complete](docs/stages/stage-5-execute.md#post-review-execute-gap-closure--2-december-2026); optional indicator deferred.
 - [x] Verify and deliver — [technical verification and project handoff complete](docs/stages/stage-6-verify-deliver.md#technical-completion-and-publication-handoff); assessment submission closed, not performed.
-- [ ] Learn and sustain — [three walkthroughs and manual sustainment plan](docs/stages/stage-7-learn-sustain.md#final-stage-7-review-handoff); learning documentation prepared, final review/ownership and future sustainment open.
+- [x] Learn and sustain — [reviewed learning documentation finalized](docs/stages/stage-7-learn-sustain.md#project-closeout-and-chat-archive); active work closed, independent mastery and future availability not certified.
 
 ## Current status and active setup
 
-**Current task:** final Stage 7 review of verification/operations explanations,
-source/evidence correspondence, one hypothetical data-loss investigation and
-the owner-led manual check/recovery schedule. Walkthroughs 1–2 are preserved;
-all three explanations are prepared without claiming independent mastery.
+**Current task:** none active. Project wrap-up records the reviewed Stage 7
+notes and privacy-reviewed main-chat archive; implementation and technical
+verification remain complete with disclosed failures/skips and limitations.
 
-**Blockers:** none to documentation preparation. Independent understanding and
-navigation remain unverified; no managed-data backup/restore rehearsal or future
-uptime is established. Historical transport/timing limits and dated quota/expiry
-observations remain disclosed in Stage 6. Assessment submission is closed.
-Earlier active effort is unmeasured; total 8–12-hour compliance is not confirmed
-or reset by learning work.
+**Blockers:** none to active-work closure. Independent mastery, managed-data
+restore capability and future uptime are not certified. Historical transport/
+timing limits and dated quota/expiry observations remain disclosed in Stage 6.
+Assessment submission is closed and not submitted. Total 8–12-hour compliance
+cannot be confirmed because earlier active effort was unmeasured.
 
-**Next action:** final Stage 7 review: record actual questions/corrections and
-choose whether/how long to retain the demo. Manual monitoring, backup choices
-and an isolated recovery rehearsal are future owner actions requiring appropriate
-authorization, not work performed here. The optional indicator stays deferred.
+**Next action:** owner review of the uncommitted closeout diff. Any later demo
+retention, manual checks, backups or isolated recovery rehearsal are optional
+future follow-up under the Stage 7 plan, with separate authorization as needed.
+No further agent work or assessment submission is planned; the indicator stays deferred.
 
 **Review state:** parent/API/UI are on develop; published revisions and exact
 main/deployment boundaries are recorded in the
 [Stage 6 handoff](docs/stages/stage-6-verify-deliver.md#technical-completion-and-publication-handoff).
-Stage 6 closure is reviewed; walkthroughs 1–2 were committed before this task.
-The parent began clean at the recorded source checkpoint. Only PROJECT.md and the existing
-Stage 7 document change here, unstaged for review. Application trees, gitlinks,
-all HEADs/indexes, main refs and assignment remain unchanged. Existing package
-source/report data were read locally; no tests, installs, live service checks,
-backup/restore, automation or release/submission actions were performed.
-Documentation checks passed: 134 local links/anchors, whitespace, assignment
-integrity and unchanged application state; prior walkthrough text is preserved.
+The parent began clean after the reviewed Stage 7 work was committed. Only
+PROJECT.md, the Stage 7 document, the development guide's
+[chat scope note](docs/development.md#ai-workflow-and-disclosure) and its linked
+archive change here, unstaged. Application trees, gitlinks, all HEADs/indexes,
+main refs and assignment remain unchanged. Export structure/chronology and marked
+redactions are verified; documentation and preservation checks are recorded in
+the closeout notes (137 local links/anchors and whitespace/assignment/scope
+checks passed). No application tests, installs, WMS live checks, backups,
+restores, staging, commits, pushes, deployment or submission occurred.
 
 ## Documents
 

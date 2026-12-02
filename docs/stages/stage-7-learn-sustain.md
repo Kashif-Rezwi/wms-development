@@ -2,9 +2,10 @@
 
 Learning notes for the independent project; assessment submission is closed and
 was not performed. [PROJECT.md](../../PROJECT.md) is the sole progress tracker.
-Assume strong frontend knowledge and basic Python/Django. All three walkthrough
-explanations are prepared from source and retained evidence; they are not live
-operations or new test runs. Independent understanding and sustainment remain open.
+Assume strong frontend knowledge and basic Python/Django. All three source/evidence
+walkthroughs and the reviewed learning documentation are complete. Active project
+work is closed at the owner's request; independent mastery and future availability
+are not certified. The manual sustainment plan remains optional future owner work.
 
 Use the existing [stock contract](../../wms-api/README.md#warehouse-and-shuttle-contracts),
 [integrity design](../../wms-ui/DESIGN.md#stock-integrity-conflicts-and-uncertain-outcomes)
@@ -302,7 +303,8 @@ the final handoff; they are not diagnosed misunderstandings or quizzes.
 
 ## Owner-led demo sustainment and recovery plan
 
-This is a proposed manual plan; no automation or provider action is created.
+This is optional future owner follow-up for the independent demo, not active
+project work or automation. No provider action is created by this plan.
 
 1. **Before each planned demo/use, and daily only while choosing to maintain
    public availability:** manually check HTTPS UI/login, health then readiness,
@@ -341,18 +343,18 @@ This is a proposed manual plan; no automation or provider action is created.
 
 ## Final Stage 7 review handoff
 
-- **Prepared:** all three source/evidence walkthroughs, focused debugging routes,
+- **Complete:** all three reviewed source/evidence walkthroughs, focused debugging routes,
   the HTTP 400 clarification and manual sustainment/recovery schedule. Earlier
   failures, missing-report history and intentional skip remain disclosed.
 - **Understanding still unverified:** independent navigation, explaining which
   source a report covers, deciding the right checks after a change, and diagnosing
   cold start versus wrong/unavailable data. These are discussion topics; no quiz
-  or mastery claim is made. Record actual owner questions/corrections on review.
-- **Future owner actions:** choose whether/how long to retain the demo; perform
+  or mastery claim is made. Later owner questions/corrections are optional follow-up.
+- **Optional future owner actions:** choose whether/how long to retain the demo; perform
   the conditional manual checks; select private backup method/location, acceptable
   data-loss window and a separately authorized isolated restore rehearsal. None
   has happened through this learning task. No future uptime or recovery guarantee
-  is claimed. The lifecycle remains open for review/ownership and sustainment.
+  is claimed. Active project work is closed; these remain optional owner follow-up.
 - **Closed:** assessment submission remains closed and not submitted. Optional
   indicator integration stays deferred; no new feature or release work is started.
 
@@ -400,3 +402,51 @@ diffs, unchanged HEADs/main refs/indexes/gitlinks and clean application trees.
 No tests, installs, live checks, backups/restores, automation or release actions
 were performed. This is the final learning-documentation handoff for owner review;
 independent mastery and future sustainment are not marked complete.
+
+## Project closeout and chat archive
+
+The owner has reviewed Stage 7 and requests closure of active project work.
+Implementation, technical verification and learning documentation are complete;
+independent mastery, a managed-data restore drill and future availability are
+not certified. Assessment submission remains closed and not submitted. Existing
+historical failures/skips and limitations are retained; optional maintenance and
+indicator work are not silently added to the finished scope.
+
+The [development guide's archive note](../development.md#ai-workflow-and-disclosure)
+owns the archive link, source and conversation scope. The supplied shared page's
+native JSON was available and retrieved, not replaced with a reconstructed
+transcript. It contains **35 turns / 38 user messages**, preserving original
+turn/item/key order and all content except **94** local home-username occurrences
+in **33** JSON strings, marked `[REDACTED_LOCAL_USERNAME]`. Its existing **39**
+`<SECRET>` placeholders and four image-view entries remain intact: two already
+unavailable markers and two shared-asset references. Both available images were
+reviewed and show synthetic WMS data; their bytes are not embedded in the original
+JSON. Missing imagery/content is not recreated. The raw original remains outside
+the repository; only the reviewed, redacted native JSON is included.
+
+Archive SHA-256:
+`27555b3d8aa871d7b97cf067f5349f312b784fda1a3877bccc6885105a102a63`.
+The retrieved source SHA-256 was
+`e28f418bf09915137394361802b2e2df8a2383b1e1a8a988e5056ebaf1187e5c`.
+Only the marked byte replacements separate those files; compact JSON format and
+conversation chronology are preserved. Known hosted credential/private-key/email
+checks and review of credential-like examples found no additional secret value
+requiring redaction. Public repository identifiers remain.
+
+Closeout began clean on parent `e51ae868947d6f68ceba11568f4fef7550e17128`, with
+application revisions unchanged from the source records above. Only parent
+PROJECT.md, this document, the development guide and the new chat archive change,
+unstaged for owner review. No application, assignment, main ref, gitlink, index,
+deployment or data change is part of closeout; no runtime checks, installs,
+staging, commits, pushes or submission are performed. Budget compliance remains
+uncertain because earlier active effort was not precisely measured.
+
+
+Closeout checks passed: valid native JSON and matching archive hash; exact marked
+redactions only; original turn/item/key order, durations, placeholders and asset
+references preserved. Reviewed all staged/unstaged changes and the new archive;
+**137 local Markdown links/anchors**, whitespace, assignment integrity and
+application independence passed. Application trees, HEADs/main refs/indexes and
+gitlinks remain unchanged, as do the three walkthrough bodies. The archive ends
+before this wrap-up; the owner confirms it is the sole main assignment chat.
+No further active project task remains; optional maintenance is future owner work.
