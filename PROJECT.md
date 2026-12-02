@@ -27,45 +27,57 @@ simulation are outside the planned scope.
 
 ## Overall status
 
-Initial setup, Frame, Explore and Design are complete. No application
-implementation, runtime verification or deployment has begun. The public parent coordinates the
-independent public UI/API repositories and is excluded from submission.
-Plan is prepared for review, with a deadline shortfall and uncertain total
-active-effort headroom explicitly recorded.
+Initial setup, Frame, Explore, Design and Plan are reviewed. The post-review local
+Execute gaps are corrected and checked: account refresh/confirmation, safe cleanup,
+portable race/self-reset tests and production serving/configuration. Fresh standalone
+checks pass; the optional indicator remains deferred. Isolated PostgreSQL tests
+pass, and the final UI/API candidates are published and live on Render with
+verified restart persistence. Hosted test failures, quota confirmation and delivery
+remain open, so the whole phase is not marked complete.
+The public parent remains coordination-only; no deadline extension is assumed.
 
 ## Lifecycle tracker
 
 - [x] Frame — [completed framing](docs/stages/stage-1-framing.md).
 - [x] Explore — [completed findings and decisions](docs/stages/stage-2-explore.md).
 - [x] Design — [completed decisions and consistency review](docs/stages/stage-3-design.md).
-- [ ] Plan — [ordered slices and timing ready for review](docs/stages/stage-4-plan.md).
-- [ ] Execute — not started.
-- [ ] Verify and deliver — not started.
+- [x] Plan — [accepted slices and timing risks](docs/stages/stage-4-plan.md).
+- [ ] Execute — [local corrections checked; release gates remain](docs/stages/stage-5-execute.md#post-review-execute-gap-closure--2-december-2026).
+- [ ] Verify and deliver — [candidate review and Render preflight](docs/stages/stage-6-verify-deliver.md).
 - [ ] Learn and sustain — not started.
 
 ## Current status and active setup
 
-**Current task:** review the implementation plan and its budget/deadline
-feasibility. Required workflows, quality, verification and delivery have
-bounded allowances; the server-active indicator stays near the end.
-Execute has not begun.
+**Current task:** review the deployed candidate and remaining delivery gaps.
+82 backend tests passed; fresh standalone UI/API Chromium checks passed 24/24
+twice with no skips/flaky results. Production/Gunicorn checks pass locally;
+82 tests plus four repeated race cases also pass on an owned TLS PostgreSQL
+15.14 cluster. Hosted readiness, role access, HTTPS/CORS/SPA and ordinary restart
+persistence pass. Two full hosted Chromium runs each had 21 passes/2 failures/
+1 intentional skip; focused administration/recovery then passed 2/2.
 
-**Blockers:** the planned work exceeds the remaining submission window;
-prior active effort is unmeasured, so fit within the 8–12-hour total cannot
-be confirmed. See [timing and shortfall](docs/stages/stage-4-plan.md#budget-and-deadline-feasibility).
-Render eligibility, capacity, expiry and durability remain later authorized
-hosting checks.
+**Blockers:** the 1 December 23:59 IST deadline has passed; no extension or
+submission is assumed. Render database expiry is verified as 31 December 2026;
+account-specific eligibility/quota headroom and future availability remain
+unverified. Hosted connection-reset causes remain unproven. Final published/
+deployed SHAs and the refreshed package are recorded in the release evidence.
+Earlier active effort is unmeasured; total 8–12-hour compliance
+cannot be confirmed.
 
-**Next action:** review the plan and timing shortfall, then authorize the
-recommended first Execute slice: API foundation, data and repeatable seed.
-This task authorizes no implementation, installation, provisioning, deployment,
-staging, commits, pushes or submission.
+**Next action:** review the disclosed hosted failures, confirm Render quota
+headroom and resolve missed-deadline handling before authorizing submission.
+The user authorized the completed application publication/main merges and
+existing-setup deployment. Follow the
+[release evidence and remaining gates](docs/stages/stage-6-verify-deliver.md);
+submission remains unauthorized. Keep the optional indicator deferred.
 
-**Review state:** all three repositories were clean at Plan start. Only
-PROJECT.md is modified and the Stage 4 document is untracked; both are unstaged.
-Application files, Git HEADs, indexes and submodule pins are preserved.
-[Plan review evidence](docs/stages/stage-4-plan.md#planning-review-evidence)
-records documentation checks and remaining gaps; no runtime verification occurred.
+**Review state:** authorized API/UI commits, pushes and main merges succeeded;
+both child checkouts are clean on deployment `main` at the recorded checkpoint.
+This parent handoff records the published child pins and release evidence. Runtime/
+test inputs match the passing standalone rehearsal; only release documentation
+changed afterward. Assignment remains unchanged. Final Git/deployment state
+belongs in the [release evidence](docs/stages/stage-6-verify-deliver.md), with
+interim revisions distinguished from final submission candidates.
 
 ## Documents
 
@@ -82,4 +94,9 @@ records documentation checks and remaining gaps; no runtime verification occurre
   canonical application-document links and review evidence.
 - [Stage 4 Plan](docs/stages/stage-4-plan.md) — ordered slices, dependencies,
   time allowances, acceptance/learning checks and feasibility risks.
+- [Stage 5 Execute](docs/stages/stage-5-execute.md) — foundation, hosting
+  proposal, authentication, UI/session and warehouse/dashboard evidence, effort
+  and handoffs.
+- [Stage 6 Verify and deliver](docs/stages/stage-6-verify-deliver.md) — independent
+  slice acceptance review, existing Render preflight and release evidence/gaps.
 - [README.md](README.md) — repository links and checkout instructions.

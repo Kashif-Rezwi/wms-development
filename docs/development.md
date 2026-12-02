@@ -162,6 +162,11 @@ They do not require a separate document or an approval at every stage.
 
 ## Development expectations
 
+- Whenever implementing or modifying UI, use `frontend-ui-engineering` for
+  implementation and `web-design-guidelines` for a focused review of the
+  affected UI. Apply both within the agreed stack, architecture and scope;
+  skill examples do not justify extra dependencies or tooling. Keep this
+  agent guidance in the parent; application repositories remain self-contained.
 - Preserve existing work and applied migrations. Never reset an unspecified
   database or weaken assertions to obtain a passing result.
 - Use develop for unfinished work. Publish child revisions before updating
@@ -174,8 +179,7 @@ They do not require a separate document or an approval at every stage.
 
 ## Verification
 
-No application manifests or test/build/lint commands exist yet. For parent
-instruction and documentation changes:
+For parent instruction and documentation changes:
 
 1. At start or resume, inspect `git status --short --branch`,
    `git rev-parse HEAD` and `git diff --cached` in the parent and affected
@@ -198,7 +202,8 @@ hooks before running them. Record working directory, relevant environment,
 commands and results. Avoid repeating checks already covered by another
 command, and retain the integrated
 [Delivery acceptance](stages/stage-1-framing.md#delivery-acceptance) gate. Application
-checks are not applicable to this documentation-only setup. Confirm actual
+checks are required when relevant application code changes; documentation-only
+checks do not establish runtime behavior. Confirm actual
 agent instruction loading in a fresh session when available; static checks
 alone do not establish that loading occurred.
 
@@ -217,9 +222,8 @@ The assignment requires an accurate summary of actual AI assistance and
 checks; full conversation exports, private prompts, token logs and
 subscription details are not required. Do not fabricate a development
 narrative or claim that one conversation contains all assistance unless true.
-The UI disclosure currently covers repository setup; include the actual
-workflow/instruction and Frame assistance when application-document edits
-are authorized.
+UI AI_USAGE.md owns the current disclosure; keep it aligned with actual
+design, implementation, reuse, corrections and verification as work proceeds.
 
 ## Handoffs
 
