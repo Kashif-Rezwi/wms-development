@@ -733,3 +733,363 @@ active-time total. Feature work stopped before 23:44, preserving at least the
 requested final 15 minutes before the unchanged deadline. Stop for review here;
 no Slice 8 or later feature, hosting, staging, commit, push or submission action
 was performed.
+
+## Slices 8–13 authorized continuation — 1 December 2026
+
+The user authorized finishing local Execute work after the previous cutoff,
+without extending the **23:59 IST** deadline or authorizing Git/release/hosting
+actions. This block started **23:43:31 IST**. The original remaining 200-minute
+allowance plus contingency exceeded the available window; work prioritized
+required behavior and focused evidence. Total active-effort fit remains unknown
+because earlier effort was not metered; no new 8–12-hour budget was assumed.
+
+### Administration and focused UI finish
+
+Implemented list/create, role change, reset and disable/re-enable in the API and
+UI. Inputs/passwords are validated, edits capture expected versions, and admin
+writes take the global no-op lock before current-actor recheck and the existing
+Profile → User → Token lock order. Role changes retain tokens with new current
+permissions; disable/reset revoke them. Self-disable/demotion and removal of
+the last active admin are rejected. Login's captured password-hash recheck
+prevents a delayed old-password login surviving reset. Warehouse revision is
+unchanged by account operations. Contracts remain in the API README.
+
+The UI uses existing Radix/native controls, current-role navigation and a
+responsive account list. Confirmations describe revocation/self-reset, inline
+validation focuses the first invalid field, and stale list reads disable edits.
+Conflicting/uncertain writes refresh and require a deliberate new action; no
+request is replayed. Confirmed or uncertain self-reset clears local session
+state. A session-generation guard prevents an obsolete response clearing a
+new login. Administration dialogs retain the saving outcome context.
+
+`frontend-ui-engineering` guided implementation and bundled
+`web-design-guidelines` informed focused source review. Review filled two
+existing Design gaps: live pallet inspection in the dashboard and a labelled
+shuttle battery meter. A1 is now noninteractive as designed. Mobile account
+cards handle long usernames; 320/768/1024/1440 checks passed. Radix keyboard
+containment, Escape/Cancel focus and self-protection were exercised. A supplemental
+320px screenshot review found no functional layout blocker. Full screen-reader
+or exhaustive WCAG certification is not claimed.
+
+### Actual verification and corrections
+
+- API: `DJANGO_SECRET_KEY=isolated-admin-tests SQLITE_PATH=:memory: .venv/bin/python manage.py test warehouse --noinput`
+  passed **71 tests**, zero failures. Seven new admin cases cover the complete
+  account lifecycle, strict policy/types, current permissions/token effects,
+  stale versions, self reset/protection, post-lock actor recheck and rollback
+  preserving account/version/token state after response preparation fails.
+  `makemigrations --check --dry-run` found no changes; `pip check` found no
+  broken requirements. No migration or new dependency was required.
+- `.venv/bin/python /private/tmp/wms-admin-reset-race.py` with `PYTHONPATH=.`
+  used an owned temporary file SQLite database and real separate connections.
+  Delaying login after old-password verification, completing reset, then
+  resuming returned **401/no token**. Reset also revoked an already successful
+  login token. Concurrent same-version admin edits returned **200 + 409 stale_user**,
+  exactly one version increment and no losing partial field; stock revision
+  stayed unchanged. An initial harness timeout was fixed by allowlisting
+  `testserver` in the isolated environment, without application changes.
+- Final real UI/API Chromium suite: **19 passed, zero failed/skipped, 28.7s**,
+  full JSON at ignored `wms-ui/test-results/slices813.json`. `npm test` used
+  the same changed isolated database across runs, no seed reset, unique records
+  and test-owned cleanup. The disposable account workflow opens a second browser
+  context and checks role navigation/current permissions and browser cleanup
+  after disable/reset. Additional cases exercise stale edits, dropped committed
+  create responses, focus containment/restoration and responsive account layouts.
+  Earlier session/stock/dashboard assertions continue to pass.
+- Runtime verification used a temporary UI copy with distinct cache/ports,
+  the real API and normal password hashing, preserving existing checkout
+  servers/data. TypeScript and production build passed on Node 24.14.1.
+- Interim Chromium evidence is preserved honestly: an initial **18/18** run
+  passed; the expanded run had **17 pass/2 fail** (timestamp-derived password
+  correctly rejected as username-similar; battery locator matched meter plus
+  text). The next run had **18 pass/1 fail** because a role locator searched
+  background content hidden by the modal. Independent random passwords,
+  explicit meter/value checks and inspecting the refreshed list after closing
+  the modal corrected test fixtures/locators with all product assertions
+  retained. The last failed full JSON is ignored `slices813-interim.json`.
+- `python3 /private/tmp/wms-selfreset-browser.py` created an extra **non-demo**
+  admin only in the owned test database. Real confirmed and committed-but-lost
+  self-reset responses both cleared sessionStorage, rejected the old password
+  and accepted the new one. Organizer seed passwords were unchanged. This is
+  supplemental controlled-fixture evidence, separate from the portable suite.
+
+### Independent reproduction and optional cut
+
+`python3 /private/tmp/wms-final-repro.py` passed with fresh standalone application
+copies outside the parent, no dependency symlinks, a new Python 3.13 venv/pinned
+install and Node 24 `npm ci`/build. Fresh migrate/seed produced 25 locations,
+eight pallets, one shuttle and three supplied accounts; readiness changed from
+503 to 200. Changed stock, an unloaded fixture, non-demo records and tokens
+survived repeat setup. An ordinary API restart preserved exact persistent state.
+HTTP admin create/role/reset/disable/re-enable/stale/denied checks passed without
+altering seed credentials or warehouse revision. Copies, data and processes
+were cleaned up. This checks local SQLite, not managed PostgreSQL.
+
+`python3 /private/tmp/wms-final-config-check.py` dynamically verified each API
+URL alias, precedence, HOST/PORT, strict port and restricted public exports.
+Evaluator JSON/setup/readiness, Chromium/full-JSON reporting and absent competing
+Playwright webServer were checked. After the final UI corrections,
+`python3 /private/tmp/wms-final-ui-only.py` repeated fresh standalone npm install,
+strict TypeScript/build, requested HOST/PORT startup and direct `/users` SPA
+HTML; copied source hashes remained unchanged. Production SPA rewrite behavior
+still needs hosting verification.
+
+The optional server-active-indicator remains **deferred**, uninstalled and
+unintegrated. Required verification, documentation and unresolved release gates
+take priority. Existing stale/retry states remain available; no keepalive or
+server-reachability/persistence claims are added.
+
+### Delivery preparation and remaining gates
+
+Local core implementation and focused verification/reproduction are complete;
+this does **not** complete deployment or delivery. Slice 13 is prepared only
+within the authorized scope. The earlier
+[production proposal](#concrete-minimal-proposal-and-missing-production-configuration)
+remains the basis for later work; its probes-only description is historical.
+No production dependency/configuration or resource was added in this block.
+
+The review package contains independent UI/API working-tree source, file-hash
+manifest, full final/interim JSON evidence and a submission-field draft, without
+parent instructions, environments, databases, dependencies or passwords. Existing
+HEAD SHAs do not include this uncommitted increment and must not be submitted as
+its candidate revisions. Final published 40-character SHAs remain pending.
+
+Outstanding release gates: authenticated free Render eligibility/capacity/quota,
+actual database expiry and demonstration lifetime; production WSGI dependency/
+start settings, hosted-only database guard/timeout, trusted proxy/HTTPS and
+private settings; PostgreSQL migration/seed/contention and restart durability;
+HTTPS UI/API/login, exact-origin CORS and SPA rewrites; reviewed exact public
+commits and private hosted demo credentials; then separately authorized single
+submission. No provisioning, deployment, release publication or submission was
+performed. Availability sustainment remains later work.
+
+### Closing review, effort and Git preservation
+
+Application implementation, final tests and package preparation ran from
+**23:43:31 to about 23:54 IST on 1 December** (approximately 11 minutes elapsed,
+including tool/network waits; active effort was not separately metered).
+The session was interrupted during cleanup: automatic approval review could
+not complete because of an account usage limit. That was a review-service
+failure, not a determination that cleanup was unsafe. The requested process
+shutdown was not executed at that point. After the user said to continue,
+cleanup resumed at approximately **01:45 IST on 2 December** and the same owned
+runner exited normally, stopping its temporary API/UI/browser processes and
+removing its test directory. Existing development processes/data were untouched.
+The intervening pause is not recorded as active development time. Earlier
+unmeasured effort still prevents a defensible total active-hours figure.
+
+The **1 December 23:59 IST deadline has passed**. No extension, deployment or
+submission is assumed. Local checks completed before the interruption; resumed
+work verified hashes/state, finished cleanup and recorded this handoff, without
+changing application source or rerunning unchanged runtime checks.
+
+Git state changed externally while work was in progress: the first inspection
+saw the previous UI/API increment staged; a subsequent snapshot observed the
+user's UI/API commits at `8ff3ad55f38103b5e801bfc23442476508bfb65a` and
+`d469f1ab39ef0c6944e6036b7dc247ffc8cce032`. The parent then advanced from
+`176911e99f043cc65372654ba200005f39e349d9` to
+`53d2861e4e17d3d92e1cd9fdaedcaa6740b9adcd` outside agent actions. Hash comparison
+confirmed its previously staged PROJECT/execution records were committed intact.
+Both application index hashes match the captured post-commit baseline; final
+staged diffs are empty. New changes remain unstaged/untracked. The parent pins
+remain those user-published UI/API SHAs; no agent changed them or ran stage,
+commit or push. No unrelated file was deleted.
+
+Closing checks passed: staged/unstaged diffs and every new source/test file were
+reviewed; changed/new-file whitespace, **70 local Markdown links/anchors**,
+application-document independence and assignment SHA-256 matched expectations.
+The review ZIP passed integrity checks and every packaged application file hash
+matches the final working trees. The full final JSON contains 19 expected,
+zero unexpected, zero skipped and zero flaky results. No runtime verification
+of hosted PostgreSQL/HTTPS or exact future release commits is claimed.
+
+Local review artifacts (temporary, outside source repositories):
+
+- `/private/tmp/wms-review-20261201-oxmztltd/wms-review.zip` — independent source,
+  final/interim JSON, source manifest and submission-field draft; no environments,
+  databases, installed dependencies, parent guidance or credentials.
+- `/private/tmp/wms-review-20261201-oxmztltd/review-manifest.json` and
+  `submission-draft.md` — distinguish current working-tree hashes from pending
+  final published SHAs/hosting fields.
+- ZIP SHA-256: `e0eb17d57cd92566e22b0a1099a83db00772368ccd87e23dc79b50207a1a081f`.
+
+Stop for review. The next required work is resolving the missed-deadline/release
+status and reviewing production configuration plus free-hosting eligibility;
+publication, provisioning, deployment and submission still need their separate
+explicit authorizations. Optional indicator and open runtime/accessibility gaps
+remain disclosed; Execute's release-dependent Slice 13 and Verify/deliver are
+not marked complete.
+
+## Post-review Execute gap closure — 2 December 2026
+
+The latest review, rather than the prior completion summary, was the baseline.
+The user authorized corrections, portable acceptance checks, standalone setup
+and local production preparation only. The 1 December 23:59 IST deadline remains
+passed, with no assumed extension. Existing unstaged/untracked work is retained.
+
+Account refresh now invalidates/cancels pre-edit reads and requires a new GET
+after a mutation. Obsolete responses cannot replace the newer list. Saved and
+refreshed outcomes are reported independently; a failed post-save refresh stays
+blocked and its retry only reads. A stale/changed open dialog needs successful
+refresh, explicit current-account/version review and a separate confirmation.
+Drafts remain available; no old precondition or request is silently replayed.
+
+Cleanup now compares the original test-owned location, UUID, version, pallet
+number and barcode, and submits only those captured preconditions. A replacement
+already present or arriving between observation and unload is left untouched.
+The regression intentionally exercises both timings. Portable self-reset tests
+use a separate explicit non-demo fixture, never organizer seed passwords, and
+restore/verify the original disposable password even after failed assertions.
+
+Essential reset/login ordering, concurrent admin edits and competing loads are
+now ordinary backend tests. Shared in-memory SQLite exposed a test-isolation
+failure where both writers could be busy; the one-winner assertion was retained.
+A small test runner now creates an owned temporary file database for SQLite and
+removes it afterward, without touching the configured working database. It does
+not select or create a PostgreSQL target. Local full backend checks passed
+**82 tests**; the four race cases also passed separately. No mutation retries or
+assertion weakening were introduced. An initial test-helper naming collision,
+a transient missing-runner import during editing, and the shared-memory busy
+failure were test-setup defects corrected before final verification.
+
+Production preparation now includes Gunicorn **27.0.1**, the pinned Python
+runtime, fail-fast build/start scripts and explicit production mode. Production
+requires a PostgreSQL URL, rejects every SQLite override, forces TLS and a
+five-second connection timeout, rejects debug/placeholder secret/wildcard hosts,
+and requires explicit trusted-proxy HTTPS configuration. Business routes redirect
+to HTTPS; probes preserve real status because Render counts redirects as healthy.
+The seven configuration tests and portable real-Gunicorn smoke check passed:
+startup/PORT, health, redirect, forwarded HTTPS/401/HSTS, exact CORS and readiness
+503 against a deliberately unavailable **owned loopback address**. No existing
+or hosted PostgreSQL database was contacted. Two documented HSTS subdomain/
+preload policy warnings are silenced; no blanket deployment warnings are hidden.
+Build-script syntax and installed dependency consistency passed.
+
+A fresh standalone rehearsal installs the pinned API requirements into a new
+Python 3.13 environment and UI dependencies with Node 24 `npm ci`, without
+symlinks/imports to the parent. It runs the current backend suite and UI build,
+fresh migrate/seed/readiness, all supplied logins, repeat setup preserving
+changed stock/non-demo records/tokens and an ordinary API restart, then the
+portable real-API Chromium suite. The optional self-reset fixture is explicitly
+supplied; supplied demo credentials are unchanged. Actual final browser results,
+repeat behavior and candidate hashes are recorded below after the run finishes.
+
+The earlier 71/19 and interim 24-test results remain historical. In the first
+fresh standalone attempt, 24 passed; an immediate second full run had 21 passes
+and three sign-in failures. Its report is retained as
+`wms-ui/test-results/execute-closure-repeat-interim.json` (ignored). The combined
+login volume was consistent with the unchanged 60/minute limiter; the final
+rehearsal respects that window and records HTTP 429 counts. No throttle increase,
+DB reset, removed login assertion or test retry was used.
+
+The optional indicator remains deferred. PostgreSQL acceptance is explicitly
+unperformed: no already authorized isolated database was identified, and the
+user prohibited provisioning or altering existing hosted databases. Local
+production preparation is therefore not hosted-durability or delivery proof.
+
+### Final candidate checks and deployment proposal
+
+The final standalone rehearsal passed fresh Python/Node dependency installs,
+all **82 backend tests**, strict TypeScript/production build, migrate/seed,
+readiness, role/admin HTTP checks, non-demo/changed-stock/token preservation and
+ordinary restart persistence. Full real-API Chromium runs then passed **24/24**
+in **36.7s** and **34.7s**, with zero failures/skips/flaky results, on the same
+changed isolated database. A 65-second interval respected the unchanged login
+rate window; API logs recorded **zero login 429 responses**. The earlier rapid
+repeat's failures are consistent with aggregate login throttling, not presented
+as proven product regressions. Both passing JSON reports and the failed repeat
+report are retained locally and included in the refreshed review package.
+
+The 24 tests are the previous 19 plus three account-recovery regressions,
+portable self-reset and replacement-safe cleanup. The self-reset fixture was
+restored and verified, enabling the second run without resetting seed passwords
+or the warehouse. The four concurrency tests are included in the standard
+backend command and additionally passed separately. The ordinary suite passed
+repeatedly after the temporary-file runner fix. No PostgreSQL test was attempted.
+Standalone copies, fresh dependencies, test databases and owned processes were
+cleaned up; the interrupted prior runner had already exited, and its stale owned
+temporary directory was removed after confirming no listeners on its ports.
+
+Concrete proposal for **separate authorization**, based on the current API README:
+
+1. Verify authenticated Render free-tier/card-free eligibility, free database
+   capacity, workspace hours/build/bandwidth headroom and the demonstration
+   period. Existing-database reuse requires explicit isolation/ownership and
+   actual expiry verification; no existing store was inspected or altered here.
+2. Use one free PostgreSQL database and one free Python API web service in the
+   same region, plus one independent UI static site. API root build/start:
+   `sh scripts/build.sh` / `sh scripts/start.sh`, Python 3.13.7, one worker/two
+   threads, provider health path `/ready/`, auto-deploy off and reviewed exact
+   application commits. Build migrations/seed can persist before a later deploy
+   failure; start never reseeds on cold wake.
+3. API settings: `DJANGO_ENVIRONMENT=production`, `DJANGO_DEBUG=false`, private
+   random 50+-character secret, exact API host, approved internal PostgreSQL TLS
+   URL, **no SQLITE_PATH**, explicit trusted HTTPS proxy setting, eventual exact
+   UI HTTPS CORS origin and six private hosted demo variables. Provider supplies
+   PORT; TLS and a five-second DB connection timeout are enforced. Do not reuse
+   the evaluator signing key or local `.env`.
+4. UI root build `npm ci && npm run build`, Node 24.14.1,
+   `API_BASE_URL=https://<approved-api-host>`, publish `dist`, SPA rewrite
+   `/*` → `/index.html`, no custom domain/paid add-on. The API URL is public
+   build-time configuration; never put credentials in the UI environment.
+5. After authorization/resource creation: record actual database expiry/tier,
+   migrate/seed and verify `/ready/` readiness (not a redirect), HTTPS/proxy/host
+   restrictions, exact-origin CORS, all role workflows and direct SPA URLs.
+   Run isolated PostgreSQL integrity/race checks only on an explicitly approved
+   test database, then prove managed-data persistence through an ordinary API
+   restart. Recheck the exact published candidate and private demo credentials
+   before any separately authorized single submission. Qualified availability
+   remains subsequent sustainment work.
+
+Current official sources support this proposal, not account eligibility:
+[Render free limits](https://render.com/docs/free) (ephemeral service filesystem,
+30-day free database expiry and workspace quotas),
+[web binding](https://render.com/docs/web-services),
+[static hosting](https://render.com/docs/static-sites),
+[health status](https://render.com/docs/health-checks), and
+[Django trusted-proxy settings](https://docs.djangoproject.com/en/5.2/ref/settings/#secure-proxy-ssl-header).
+A new database's actual expiry can only be established after approved creation.
+No extension to the passed assignment deadline is assumed.
+
+### Correction-block handoff and retained artifacts
+
+The refreshed local package supersedes the earlier contents at
+`/private/tmp/wms-review-20261201-oxmztltd/wms-review.zip`. It contains **31 UI and
+43 API files**, both final full JSON reports, the failed repeat report, standalone
+rehearsal log/input manifest, current file hashes and a submission/deployment
+draft. ZIP integrity and every packaged application hash match current source.
+SHA-256: `1e988ae0bedcc20e61a4a549d2c3519e04add2a78d600d31bfb9389ebb7828ea`.
+No environments, databases, installed dependencies or hosted credentials are
+packaged. The source manifests distinguish base HEADs from uncommitted changes.
+
+Final checks passed: **72 local Markdown links/anchors**, assignment SHA-256,
+application-document independence, and staged/unstaged/new-file whitespace.
+Existing/new source and test diffs were reviewed, including the affected UI
+against the bundled web guidelines. HEADs remain parent
+`53d2861e4e17d3d92e1cd9fdaedcaa6740b9adcd`, UI
+`8ff3ad55f38103b5e801bfc23442476508bfb65a`, API
+`d469f1ab39ef0c6944e6036b7dc247ffc8cce032`; staged diffs remain empty and the
+parent pins still reference those child commits. Prior unstaged/untracked work
+was retained; no agent stage/commit/push/merge operation occurred. Existing
+local and hosted data/processes were not changed by acceptance checks.
+
+Work windows were approximately **02:01:28–02:05:55** and **11:28:16–11:40 IST
+on 2 December** (about 16 minutes elapsed combined, including installation/test
+waits and rate-window cooldown). The intervening usage-limit interruption is
+excluded, not counted as active development. Active effort remains unmetered;
+earlier setup effort is still uncertain, so no total 8–12-hour compliance or
+budget reset is claimed. All work remains after the passed deadline without an
+assumed extension.
+
+Local acceptance corrections, portable tests, fresh reproduction and production
+configuration/serving preparation are checked. **Execute remains open** for its
+release-dependent acceptance: approved isolated PostgreSQL and actual provider
+eligibility/expiry/HTTPS/durability, exact published candidates and authorized
+delivery. Screen-reader certification and exhaustive failure permutations are
+not claimed. The optional indicator remains deferred. Stop for review and
+separate authorization; no provisioning, deployment, existing-hosted-database
+change or submission was performed.
+
+The handoff above is historical. Subsequent user authorization, isolated
+PostgreSQL checks, application publication, Render deployment and persistence
+evidence are owned by [Stage 6](stage-6-verify-deliver.md).
