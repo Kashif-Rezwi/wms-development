@@ -27,14 +27,20 @@ simulation are outside the planned scope.
 
 ## Overall status
 
-Initial setup, Frame, Explore, Design and Plan are reviewed. The post-review local
-Execute gaps are corrected and checked: account refresh/confirmation, safe cleanup,
-portable race/self-reset tests and production serving/configuration. Fresh standalone
-checks pass; the optional indicator remains deferred. Isolated PostgreSQL tests
-pass, and the final UI/API candidates are published and live on Render with
-verified restart persistence. Hosted test failures, quota confirmation and delivery
-remain open, so the whole phase is not marked complete.
-The public parent remains coordination-only; no deadline extension is assumed.
+Frame, Explore, Design, Plan, required Execute work and Stage 6 technical
+verification/project handoff are complete. Reviewed UI/API documentation is
+published on develop, and parent develop already pins those child revisions.
+The last verified Render deployments use the main runtime; application develop
+adds only documentation corrections. Historical failures/skips and provider limits
+remain disclosed. The optional indicator stays deferred.
+
+**Assessment submission is closed after the missed deadline and was not
+performed.** Technical completion is independent project completion, not
+assessment delivery, an extension or acceptance. Implementation, technical
+verification and reviewed learning documentation are complete; **active project
+work is closed** at the owner's request. The sole main assignment chat snapshot
+is archived with marked privacy redactions. Independent mastery and future
+availability are not certified; optional maintenance remains owner-led follow-up.
 
 ## Lifecycle tracker
 
@@ -42,42 +48,39 @@ The public parent remains coordination-only; no deadline extension is assumed.
 - [x] Explore — [completed findings and decisions](docs/stages/stage-2-explore.md).
 - [x] Design — [completed decisions and consistency review](docs/stages/stage-3-design.md).
 - [x] Plan — [accepted slices and timing risks](docs/stages/stage-4-plan.md).
-- [ ] Execute — [local corrections checked; release gates remain](docs/stages/stage-5-execute.md#post-review-execute-gap-closure--2-december-2026).
-- [ ] Verify and deliver — [candidate review and Render preflight](docs/stages/stage-6-verify-deliver.md).
-- [ ] Learn and sustain — not started.
+- [x] Execute — [required implementation and local checks complete](docs/stages/stage-5-execute.md#post-review-execute-gap-closure--2-december-2026); optional indicator deferred.
+- [x] Verify and deliver — [technical verification and project handoff complete](docs/stages/stage-6-verify-deliver.md#technical-completion-and-publication-handoff); assessment submission closed, not performed.
+- [x] Learn and sustain — [reviewed learning documentation finalized](docs/stages/stage-7-learn-sustain.md#project-closeout-and-chat-archive); active work closed, independent mastery and future availability not certified.
 
 ## Current status and active setup
 
-**Current task:** review the deployed candidate and remaining delivery gaps.
-82 backend tests passed; fresh standalone UI/API Chromium checks passed 24/24
-twice with no skips/flaky results. Production/Gunicorn checks pass locally;
-82 tests plus four repeated race cases also pass on an owned TLS PostgreSQL
-15.14 cluster. Hosted readiness, role access, HTTPS/CORS/SPA and ordinary restart
-persistence pass. Two full hosted Chromium runs each had 21 passes/2 failures/
-1 intentional skip; focused administration/recovery then passed 2/2.
+**Current task:** none active. Project wrap-up records the reviewed Stage 7
+notes and privacy-reviewed main-chat archive; implementation and technical
+verification remain complete with disclosed failures/skips and limitations.
 
-**Blockers:** the 1 December 23:59 IST deadline has passed; no extension or
-submission is assumed. Render database expiry is verified as 31 December 2026;
-account-specific eligibility/quota headroom and future availability remain
-unverified. Hosted connection-reset causes remain unproven. Final published/
-deployed SHAs and the refreshed package are recorded in the release evidence.
-Earlier active effort is unmeasured; total 8–12-hour compliance
-cannot be confirmed.
+**Blockers:** none to active-work closure. Independent mastery, managed-data
+restore capability and future uptime are not certified. Historical transport/
+timing limits and dated quota/expiry observations remain disclosed in Stage 6.
+Assessment submission is closed and not submitted. Total 8–12-hour compliance
+cannot be confirmed because earlier active effort was unmeasured.
 
-**Next action:** review the disclosed hosted failures, confirm Render quota
-headroom and resolve missed-deadline handling before authorizing submission.
-The user authorized the completed application publication/main merges and
-existing-setup deployment. Follow the
-[release evidence and remaining gates](docs/stages/stage-6-verify-deliver.md);
-submission remains unauthorized. Keep the optional indicator deferred.
+**Next action:** owner review of the uncommitted closeout diff. Any later demo
+retention, manual checks, backups or isolated recovery rehearsal are optional
+future follow-up under the Stage 7 plan, with separate authorization as needed.
+No further agent work or assessment submission is planned; the indicator stays deferred.
 
-**Review state:** authorized API/UI commits, pushes and main merges succeeded;
-both child checkouts are clean on deployment `main` at the recorded checkpoint.
-This parent handoff records the published child pins and release evidence. Runtime/
-test inputs match the passing standalone rehearsal; only release documentation
-changed afterward. Assignment remains unchanged. Final Git/deployment state
-belongs in the [release evidence](docs/stages/stage-6-verify-deliver.md), with
-interim revisions distinguished from final submission candidates.
+**Review state:** parent/API/UI are on develop; published revisions and exact
+main/deployment boundaries are recorded in the
+[Stage 6 handoff](docs/stages/stage-6-verify-deliver.md#technical-completion-and-publication-handoff).
+The parent began clean after the reviewed Stage 7 work was committed. Only
+PROJECT.md, the Stage 7 document, the development guide's
+[chat scope note](docs/development.md#ai-workflow-and-disclosure) and its linked
+archive change here, unstaged. Application trees, gitlinks, all HEADs/indexes,
+main refs and assignment remain unchanged. Export structure/chronology and marked
+redactions are verified; documentation and preservation checks are recorded in
+the closeout notes (137 local links/anchors and whitespace/assignment/scope
+checks passed). No application tests, installs, WMS live checks, backups,
+restores, staging, commits, pushes, deployment or submission occurred.
 
 ## Documents
 
@@ -99,4 +102,6 @@ interim revisions distinguished from final submission candidates.
   and handoffs.
 - [Stage 6 Verify and deliver](docs/stages/stage-6-verify-deliver.md) — independent
   slice acceptance review, existing Render preflight and release evidence/gaps.
+- [Stage 7 Learn and sustain](docs/stages/stage-7-learn-sustain.md) — three
+  walkthroughs, evidence limitations, manual sustainment/recovery and review handoff.
 - [README.md](README.md) — repository links and checkout instructions.

@@ -225,6 +225,16 @@ narrative or claim that one conversation contains all assistance unless true.
 UI AI_USAGE.md owns the current disclosure; keep it aligned with actual
 design, implementation, reuse, corrections and verification as work proceeds.
 
+The [main assignment chat archive](ai-history/wms-development-chat.json) preserves
+the native JSON from the owner's [shared conversation](https://chatgpt.com/s/cx_6b0fed2e05208191aa00a453731fb51c),
+“Set up WMS repositories.” The owner confirms this is the assignment's sole main
+chat. This snapshot runs from repository setup through the final Stage 7
+walkthrough, before the wrap-up request. Turn/item order and narrative are
+preserved; local home usernames are marked `[REDACTED_LOCAL_USERNAME]`.
+The source's `<SECRET>` placeholders, image references and unavailable-image
+markers remain as supplied; image bytes are not embedded in this JSON. No missing
+content is reconstructed or additional AI activity inferred from this snapshot.
+
 ## Handoffs
 
 At meaningful handoffs, refresh the current task, blockers and next action
