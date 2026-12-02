@@ -9,13 +9,20 @@ contracts and reproducible commands remain in the
 
 ## Authorization and timing
 
-The user reports an existing Render configuration and authorizes its deployment
+**Historical release authorization:** the user reported an existing Render
+configuration and authorized its deployment
 after required gaps are resolved. The same request explicitly authorizes staging,
 committing, pushing the respective branches and merging to deployment `main`
 when ready. This supersedes the earlier prohibition for that reviewed release;
 it does not authorize a form submission, paid resources or a database reset.
 Publish children before updating parent gitlinks. Inspect production configuration
 before a main push can trigger deployment.
+
+**Verification follow-up (historical):** verify the published candidate and
+prepare local factual corrections only, without release actions. The subsequent
+owner request now authorizes local documentation commits on develop. Pushing,
+main promotion and redeployment remain separate; assessment submission is closed.
+The latest scope and remaining project work are recorded in the handoff below.
 
 The **1 December 2026, 23:59 IST** deadline has passed. No extension is assumed.
 Earlier active effort remains unmeasured; this release work does not reset the
@@ -52,9 +59,11 @@ precise active effort or passive provider waits.
 - **13, hosting/delivery — partial:** initial reviewed candidates are published
   and deployed successfully through the existing resources. Hosted readiness,
   role access, HTTPS/CORS/SPA and managed-data restart checks pass. Final public
-  revisions/package are verified below. Full hosted Chromium runs have disclosed
-  failures; quota confirmation and submission remain open. A prepared draft is
-  not a submitted assessment.
+  revisions/package are verified below. The later hosted run has 23 passes,
+  no failures and one deliberate skip; earlier failures remain disclosed. Quota
+  headroom is observed and the owner confirms card-free hosting. Project
+  documentation publication/package refresh remain open. Assessment submission
+  is closed after the missed deadline and is excluded from continued work.
 
 The current source was compared with the standalone rehearsal input manifest:
 **43 API files and 31 UI files**. Only API README, UI README and UI AI_USAGE
@@ -175,21 +184,29 @@ changed. The final rollout also passed readiness/direct SPA checks and preserved
 the same opaque token, every stock field and all account state across repeat
 migrate/seed and deployment. Automatic deploys from `main` are restored.
 
-Two full hosted Chromium runs each had **21 passes, 2 failures, 1 skip**. The first
-hit the 25-second administration allowance and a connection reset during create.
-The second used `npm test -- --timeout=90000`; it hit a dashboard-read connection
-reset and a five-second login expectation while sign-in was pending. A focused
-administration/stock-recovery repeat passed **2/2 in 41.9s** (administration 31.8s).
-No assertion, throttle or mutation retry was changed. Provider logs inspected
-for these windows showed no matching exception/worker timeout or 429/500/503
-record; the transport cause is unproven. The full hosted suite is not green.
-The skipped test requires the deliberately local-only extra self-reset admin.
+The earlier handoff reported two hosted full runs each with **21 passes,
+2 failures, 1 skip**. Its 06:49 run was described as an administration timeout and
+an account-create reset, but that run's JSON was overwritten; these are historical
+observations, not retained scenario evidence. No report has been reconstructed.
 
-The first hosted full JSON was overwritten by Playwright output cleanup. The full
-second report and focused report are retained outside that directory with request
-authentication redacted. The original full local reports were recovered from the
-verified earlier archive; both local 24/24 results remain intact. The UI README
-now explains report retention before repeat runs.
+The authoritative retained failing full report is
+**`checks/render-release-repeat-interim.json`**, start **06:56:14.781 UTC**,
+177.967s, SHA-256
+`9bb9c7d18657fad66ff04e6f601353bbe6b6231f42713fbc6d8fd9e04a1481d6`.
+Its actual failures are **administration lifecycle**, dashboard GET `ECONNRESET`
+at `admin.spec.ts:44`, and **failed stock refresh/recovery**, five-second A1
+sign-in-helper expectation at `warehouse.spec.ts:16,127`. The 06:59 focused
+`render-release-focused.json` has **2/2 passes**, 41.901s, SHA-256
+`6676876f12566b5d009e14635386af521b0fb99aa488c008fb616d282edd3ca9`.
+The different first-run descriptions must not be attributed to this retained JSON.
+The existing packaged second-run README did distinguish these runs; the ambiguous
+aggregate summary/manifest is replaced with explicit per-report provenance.
+
+Both retained reports match the original package byte-for-byte. The original
+24/24 local reports also remain intact. Retained JSON is outside Playwright's
+cleanup directory with request authentication redacted. The UI README records
+this evidence mapping and report-retention rule. Later hosted results follow;
+they do not erase these failures.
 
 An ordinary Render API restart was explicitly triggered and reported successful.
 At **07:01:24 UTC**, the same token, all warehouse revisions/location versions/
@@ -201,7 +218,8 @@ demo accounts are active. Disabled test account records remain intentionally.
 Public HTTP endpoints also return 301 to HTTPS. No new service/database, paid
 upgrade, payment method, demo password change or form submission was performed.
 
-The refreshed package at `/private/tmp/wms-review-20261201-oxmztltd/wms-review.zip`
+The **historical release package** at
+`/private/tmp/wms-review-20261201-oxmztltd/wms-review-published-20261202-1240.zip`
 contains the **43 API / 31 UI** files at the final SHAs, current source hashes,
 full retained local/hosted JSON, isolated PostgreSQL/standalone evidence,
 sanitized hosted/persistence/deploy records and a submission draft. ZIP integrity,
@@ -209,27 +227,134 @@ all source hashes, rehearsal correspondence and private-secret exclusion pass.
 SHA-256: **`b35fed27392a668b7e5ddbd702d3ce5a150275ce8b0ab3c8b2470c3b4bb8cdcb`**.
 The parent is excluded from that application delivery package.
 
-## Remaining evidence before delivery
+## Stage 6 follow-up — published candidate only
 
-1. Confirm workspace free instance-hour/build/bandwidth headroom and any
-   account-specific eligibility restriction. Existing resources are Free, but the
-   public API does not expose these totals; user input was requested. No payment
-   or upgrade was required by these deployment actions.
-2. Retain the disclosed hosted transport/timing failures; investigate if they
-   recur. Do not describe the hosted suite as fully passing. Screen-reader
-   certification and exhaustive failure coverage remain unperformed; the optional
-   indicator stays deferred.
-3. Resolve missed-deadline handling and obtain separate authorization before the
-   single form submission. Use the final full SHAs above and private password
-   fields. Qualified availability through 15 December remains sustainment work;
-   the verified 31 December database expiry provides calendar coverage only.
+On **2 December 2026**, targeted checks ran first using the unchanged published
+tests, one worker, no retries and `--timeout=90000`:
+
+- `stage6-targeted.json`, **07:40:25.773 UTC**: **3 passed**, no failure/skip/flaky,
+  **55.843s**. Administration took **33.092s**, stale mobile confirmation 12.635s
+  and stock recovery 7.881s. The administration flow exceeds the default 25-second
+  test budget under hosted latency; this explains that allowance failure, not
+  the independent connection resets.
+- `stage6-full.json`, **07:43:30.884 UTC**: **23 passed, 0 failed, 1 skipped,
+  0 flaky**, **185.236s**, command `npm test -- --timeout=90000`. Targeted success
+  and healthy read probes justified one full repeat. The unchanged five-second
+  assertions passed. The skip needs the optional disposable self-reset admin,
+  intentionally supplied only in isolated local acceptance; it passed locally.
+  This is not a default-allowance hosted pass or a claim that all 24 ran here.
+
+A separate diagnostic compared eight Node API-client reads and eight Chromium
+fetches to `/me/`/dashboard: all **16 returned 200**, **131–541ms**, with no retry.
+The earlier public readiness probes returned 200 in **0.291–0.542s**. Complete
+Render application-log pagination returned **417 entries** for 06:49–06:53 UTC
+and **374** for 06:56:10–06:59:20 UTC, with no 429/5xx or exception/worker-timeout
+marker. The retained reset dashboard request has no matching application access
+entry in the latter window. CPU/memory samples do not establish an exhaustion
+cause; HTTP latency metrics return **400: query not allowed for plan Hobby**,
+and request metrics return no series. Connection resets were not reproduced in
+this follow-up; their origin remains unproven. No runtime/configuration fix,
+throttle increase, assertion relaxation or automatic write replay was justified.
+
+**Safe data:** baseline and final API reads confirm all eight original pallets
+(including UUID/version/values) and every pre-existing account field unchanged.
+Counts remain 8 occupied/16 free, with 25 locations. Legitimate test writes
+advanced warehouse revision 22→32 and free-slot versions. All eight new test
+accounts are disabled; no test pallet remains. No demo password change, seed or
+database reset, restart or redeployment ran here; disposable test accounts did
+exercise reset. Three final role logins, `/me/`, endpoint
+permissions, exact/untrusted CORS, HSTS, HTTPS redirects and direct SPA routes
+pass; presented tokens were logged out afterward. Restart persistence remains
+supported by the earlier actual restart/final-rollout evidence, not a new claim.
+
+**Read-only account observation, 07:41 UTC:** authenticated Render Billing shows
+**0.92/750 free instance hours** (749.08 remaining), **13 MB/5 GB bandwidth** and
+**1/500 pipeline minutes** (499 remaining), **16/25 included services**, and $0
+current/projected charges. Workspace settings show a **$0 pipeline spend limit**.
+These are actual displayed workspace totals, potentially delayed and shared with
+other activity; published allowances were not substituted for account usage.
+No account restriction was displayed on these pages. A pre-existing payment
+method was present, so these dashboard observations alone did not establish
+card-free eligibility. The owner subsequently confirmed that hosting is card-free;
+no payment/billing setting was changed. [Render's usage guidance](https://render.com/docs/free#tracking-usage)
+identifies Billing as the source of workspace totals. The public API's workspace
+response contains identity fields only, not quotas. Native Chrome access worked
+for this follow-up after agent-browser could not attach to the normal browser.
+
+**Exact candidate/delivery review:** anonymous GitHub commit and archive requests
+return 200 for both full SHAs above; all **43 API / 31 UI** archive files match
+those commits. Render still reports those exact SHAs live on the same deploy IDs,
+`main` auto-deploy enabled, services not suspended and PostgreSQL 18 Available,
+expiry **31 December 18:24:01.836613 UTC**. No provider mutation was performed.
+The employer requires root manage.py/requirements/migrations and UI package.json,
+SQLite/SQLITE_PATH, evaluator migrate/runserver/npm install/start/test conventions,
+six supplied EVAL values and noninteractive full Chromium JSON. Existing source,
+commands and prior independent setup evidence account for these requirements;
+API evaluation.json is valid, and a UI evaluation.json is optional and absent.
+A review helper initially assumed it existed; correcting that helper, not the
+application, made the static check pass. Backend/local setup was not rerun merely
+for these documentation edits; runtime hashes still match the accepted rehearsal.
+
+The form draft maps the assignment's required submission fields to two public URLs,
+two full SHAs, UI/API/login HTTPS URLs, three usernames plus separate private
+password fields, `npm test`, primary path `README.md`, and limitations/declaration.
+UI README links root DESIGN.md, AI_USAGE.md and the API setup README. AI_USAGE
+names tools/tasks, reuse, concrete corrections, actual verification and remaining
+uncertainty; no conversation exports are required. The invitation-only form URL,
+its exact requested declaration text and late-submission policy are not present
+in this checkout and were not verified. The owner has since confirmed assessment
+submission is closed after the missed deadline. These fields remain historical
+preparation evidence; no form submission or coordinator contact is planned.
+
+Local documentation corrections remove stale deployment claims in UI DESIGN/API
+README, map the retained report precisely in UI README/AI_USAGE and record the
+new results/quota limits. These edits are **unpublished**, separate from the
+published source ZIP entries and deployed SHAs. The refreshed review package
+includes their proposed diff and an evidence ledger; publication would require
+separate push authorization, new published SHAs and subsequent candidate checks.
+The owner has now authorized local commits only.
+
+The refreshed `/private/tmp/wms-review-20261201-oxmztltd/wms-review.zip` has SHA-256
+**`545b9e0985b11ff52632c5a20dc15370e780bdf69069c06a21366b3c73111570`**.
+Its `evidence-ledger.json` maps each retained JSON's hash, start time, totals,
+failed scenario/error and skip annotations. `wms-api/` and `wms-ui/` contain only
+exact published source; `proposed-documentation/` contains separate unstaged
+application-document snapshots/patches. The parent, environments, database files,
+private Render/hosted credentials and raw private logs are excluded. ZIP integrity,
+every source/artifact hash and private-secret exclusion pass. The original package
+is preserved separately with its original hash above. The employer requests the
+Google Form, not a ZIP upload; `submission-draft.md` is an unsubmitted historical
+draft. This package predates the owner's card-free/submission clarification and
+the local commits below; refresh project provenance after authorized publication.
+New full report SHA-256:
+`3b115d523ce03ebe04c9605cec425eceed46ba735c4174cb0206d7e17f4a51ce`;
+targeted report:
+`5842c3c18acbf82f4ccd63cf303e7f981de4afb20ee10c79d82cb33d0c8c71d1`.
+
+## Remaining project handoff
+
+1. Publish the reviewed application documentation on develop when separately
+   authorized; then update/commit the parent gitlinks and publish parent develop.
+   Main promotion and deployment remain separate decisions. Refresh the project
+   package and source/evidence provenance for the newly published revisions.
+2. Retain historical failures alongside the latest hosted 23-pass/one-skip result.
+   Default hosted test timing and the transport root cause remain disclosed
+   limitations, not newly discovered implementation blockers. Optional indicator,
+   screen-reader certification and exhaustive failure permutations stay deferred.
+3. Assessment submission is closed, not pending approval. The owner confirms
+   card-free hosting and will continue to complete the project independently.
+   Future shared quotas/availability remain sustainment work; calendar expiry
+   alone does not guarantee uptime. Stage 6/Slice 13 stay open for the remaining
+   project publication/handoff, without claiming assessment delivery.
 
 Assignment SHA-256 remains
 `781567f428ff0c028353f9fd702194ef5e7c4eaf6e9098e66b53aa7bef2f2a5c`.
-Current documentation checks pass **82 local Markdown links/anchors**, assignment
+Current documentation checks pass **83 local Markdown links/anchors**, assignment
 integrity, staged/unstaged/new-file whitespace and application independence.
-The final deployment and managed-data restart persistence are verified; quota,
-hosted test reliability, submission and future availability remain open. The
+The final deployment and managed-data restart persistence are verified; current
+quota headroom and a later hosted pass are evidenced above, and the owner
+confirms card-free hosting. Publication/package refresh and future availability
+remain project work; assessment submission is closed. The
 overall Execute/delivery phase is not marked complete while these gates remain.
 
 The observed release-work window is **11:47:22–12:42:13 IST on 2 December** at
@@ -239,3 +364,61 @@ claim that Slice 13's shared 30-minute allowance was met. Earlier active effort
 remains uncertain, so total 8–12-hour compliance cannot be established. No deadline
 extension is assumed. Authorized parent publication records these final child
 pins and the evidence; it does not submit the assignment or close the open gates.
+
+
+**Follow-up review checkpoint, 2 December 2026, 13:23:17 IST:** the first explicit
+clock record was 13:08:47 IST, so the observed verification/documentation window
+through this checkpoint is 14 minutes 30 seconds elapsed, including browser,
+network and test waits; earlier reading and final handoff checks are additional.
+The final read-only Render confirmation at 13:22:55 IST still showed both exact
+published SHAs live; current six EVAL values match the successful role checks,
+with three distinct format-valid private passwords. No values were printed.
+This is not a precise active-time total or a budget reset. The deadline is already
+past; no extension or late acceptance is assumed. At this checkpoint parent HEAD
+is `ccf71fe478afb9a68ad3f25729f78244a9b3ed45`, with both child HEADs at the final
+published SHAs above. All indexes are empty/unchanged; only PROJECT.md, this stage
+record, API README and UI README/DESIGN/AI_USAGE have unstaged modifications.
+Submodule pins, assignment and runtime/config/test files are unchanged. All
+**83 local links/anchors**, staged/unstaged whitespace and application-document
+independence checks pass. Public archives match published source, and the runtime
+still matches the prior 82/24 standalone rehearsal; those local checks were not
+rerun for documentation alone. No new runtime gap or required code/config fix
+was found. No staging, commit, push, merge, provisioning, redeployment or submission
+occurred. Slice 13 remains partial for the owner/release gates above.
+
+
+## Local documentation commit handoff
+
+The owner confirms hosting is card-free and that the assessment cannot be
+submitted after the deadline. Continued work is independent project completion,
+not an extension or late assessment delivery. This request authorizes staging
+and committing the reviewed documentation on develop; pushes, main changes and
+deployment are outside this commit-only action.
+
+Committed scope: API README; UI README, DESIGN and AI_USAGE; parent PROJECT and
+this stage record. These changes reconcile retained reports, record the 23-pass/
+one-skip hosted repeat and quota observations, remove stale deployment claims,
+and apply the owner's hosting/submission clarification. Assignment and all
+runtime/configuration/test files are unchanged; no runtime checks were rerun.
+Local Markdown links/anchors, assignment integrity, whitespace, application
+independence and both staged/unstaged diffs are checked before committing.
+
+Parent gitlinks deliberately retain the published API/UI revisions above until
+the child commits are pushed, following the existing development guide. Child
+HEAD differences in the parent after these commits are expected and must not be
+discarded. Next: authorize child develop publication, update/commit parent pins,
+publish parent develop and refresh project-package provenance. Preserve the
+historical package/report evidence; no assessment submission is planned.
+
+Local child commits on develop:
+
+- API `f76b41f6a69262d39678da36779b6b89e1859ba4` — `docs: reconcile hosted verification and project completion status`.
+- UI `547446148aafbb0a491a79704ad7f8286934d845` — `docs: reconcile hosted reports and independent project handoff`.
+
+At the commit checkpoint, both children are clean and one local commit ahead of
+origin/develop. The parent commits only PROJECT.md and this stage record; its
+published child pins are intentionally unchanged. Main refs remain the deployed
+revisions. The local artifact with hash `545b9e0985b11ff52632c5a20dc15370e780bdf69069c06a21366b3c73111570`
+is preserved as the earlier verification snapshot, not a package of these new
+commits. No release or submission action was taken. Commit preparation/checks
+were observed at 2026-12-02 08:11:49 UTC; this is a checkpoint, not an active-effort measurement.

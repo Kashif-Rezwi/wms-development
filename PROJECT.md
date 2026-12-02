@@ -32,9 +32,13 @@ Execute gaps are corrected and checked: account refresh/confirmation, safe clean
 portable race/self-reset tests and production serving/configuration. Fresh standalone
 checks pass; the optional indicator remains deferred. Isolated PostgreSQL tests
 pass, and the final UI/API candidates are published and live on Render with
-verified restart persistence. Hosted test failures, quota confirmation and delivery
-remain open, so the whole phase is not marked complete.
-The public parent remains coordination-only; no deadline extension is assumed.
+verified restart persistence. The Stage 6 follow-up has 23 hosted passes, no
+failures and one intentional skip; prior failures are retained and quota headroom
+is observed. The owner confirms card-free hosting. Assessment submission is
+closed after the missed deadline; the project continues independently.
+Documentation publication and the refreshed project handoff remain open, so
+Verify and deliver is not yet marked complete. The public parent remains
+coordination-only; no deadline extension or assessment submission is claimed.
 
 ## Lifecycle tracker
 
@@ -48,36 +52,37 @@ The public parent remains coordination-only; no deadline extension is assumed.
 
 ## Current status and active setup
 
-**Current task:** review the deployed candidate and remaining delivery gaps.
+**Current task:** reviewed Stage 6 documentation is committed locally on
+develop; prepare separately authorized publication for independent project completion.
 82 backend tests passed; fresh standalone UI/API Chromium checks passed 24/24
 twice with no skips/flaky results. Production/Gunicorn checks pass locally;
 82 tests plus four repeated race cases also pass on an owned TLS PostgreSQL
 15.14 cluster. Hosted readiness, role access, HTTPS/CORS/SPA and ordinary restart
-persistence pass. Two full hosted Chromium runs each had 21 passes/2 failures/
-1 intentional skip; focused administration/recovery then passed 2/2.
+persistence pass. The retained earlier hosted report has 21 passes/2 failures/
+1 intentional skip; its missing predecessor is not reconstructed. New targeted
+checks pass 3/3 and the unchanged full hosted suite passes 23/0/1 with a 90-second
+test allowance and no retries. All original stock/accounts are preserved.
 
-**Blockers:** the 1 December 23:59 IST deadline has passed; no extension or
-submission is assumed. Render database expiry is verified as 31 December 2026;
-account-specific eligibility/quota headroom and future availability remain
-unverified. Hosted connection-reset causes remain unproven. Final published/
-deployed SHAs and the refreshed package are recorded in the release evidence.
-Earlier active effort is unmeasured; total 8–12-hour compliance
-cannot be confirmed.
+**Blockers:** no implementation blocker is identified in the current evidence.
+Documentation commits still need separately authorized publication and a refreshed
+candidate/package record. Historical transport resets remain unexplained and
+future availability is not guaranteed. The assessment closed after the
+1 December 23:59 IST deadline and will not be submitted. Earlier active effort
+is unmeasured; total 8–12-hour compliance cannot be confirmed.
 
-**Next action:** review the disclosed hosted failures, confirm Render quota
-headroom and resolve missed-deadline handling before authorizing submission.
-The user authorized the completed application publication/main merges and
-existing-setup deployment. Follow the
-[release evidence and remaining gates](docs/stages/stage-6-verify-deliver.md);
-submission remains unauthorized. Keep the optional indicator deferred.
+**Next action:** publish the reviewed child develop commits when authorized,
+then update/commit the parent gitlinks and publish parent develop. Refresh the
+project package/provenance and assess Stage 6 closure for the independent project;
+keep the optional indicator deferred. See the
+[release evidence](docs/stages/stage-6-verify-deliver.md).
 
-**Review state:** authorized API/UI commits, pushes and main merges succeeded;
-both child checkouts are clean on deployment `main` at the recorded checkpoint.
-This parent handoff records the published child pins and release evidence. Runtime/
-test inputs match the passing standalone rehearsal; only release documentation
-changed afterward. Assignment remains unchanged. Final Git/deployment state
-belongs in the [release evidence](docs/stages/stage-6-verify-deliver.md), with
-interim revisions distinguished from final submission candidates.
+**Review state:** this handoff commits parent evidence/status and application
+documentation on develop. No runtime/configuration/test source, assignment or
+main revision changes. Parent gitlinks retain the published child revisions until
+child publication, following the development guide. No push, main promotion,
+redeployment or assessment submission is included in this commit-only request.
+The [Stage 6 handoff](docs/stages/stage-6-verify-deliver.md#local-documentation-commit-handoff)
+records checks and the next publication step.
 
 ## Documents
 
